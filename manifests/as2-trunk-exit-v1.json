@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Trunk-Exit",
   "license": "Apache-2.0",
   "robot": "unitree_as2",
-  "release_tag": "v0.1.0",
+  "release_tag": "v0.2.0",
   "created_utc": "2026-12-30T12:51:50Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "5703adbdf9dc0c9524d1b1ef6a772032e3e27090bb760e0b6e6dc6f916709bf8",

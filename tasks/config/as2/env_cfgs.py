@@ -1921,3 +1921,174 @@ def unitree_as2_climb_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   cfg.rewards["is_terminated"].weight = -8.0
 
   return cfg
+
+
+def unitree_as2_climb_v2_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+  """Smooth, bidirectional Unitree AS2 stair & steep-slope climb configuration (234D).
+
+  Preserves the exact 234D ``ElevatedGridPatternCfg(z_offset=1.25)`` observation contract,
+  verified AS2 gains (kp=40/40/60, kd=2/2/3), [60, 60, 90] N·m limits, and action_scale=0.35.
+  Fixes all v1 roughness failure modes:
+    - Bidirectional corridors: ascending stairs (18-30 cm with dedicated 27-30 cm slice),
+      descending stairs (16-24 cm), up-and-over stair bridges (16-24 cm), and ascending +
+      descending 16-25.5 deg ramps with +-27 deg yaw jitter.
+    - Bidirectional + straight-forward + mid-stair stop-hold command mix: vx in (-0.15, 0.85),
+      vy in (-0.25, 0.25), vyaw in (-0.65, 0.65), rel_standing_envs=0.20,
+      rel_forward_envs=0.50, resampling_time_range=(2.5, 5.0).
+    - Combines yaw-locked bidirectional velocity tracking, gentle ``climb_upward_progress``
+      (zero on descent and standstill), ``standstill_calm`` (threshold=0.10), ``feet_stumble``,
+      ``foot_clearance``, ``nonfoot_scrape``, and ``torque_headroom`` regularization.
+  """
+  cfg = unitree_as2_rough_env_cfg(play=play)
+  _apply_as2_verified_hardware_and_dr(cfg, action_scale=0.35)
+
+  for sensor in cfg.scene.sensors or ():
+    if sensor.name == "terrain_scan":
+      assert isinstance(sensor, RayCastSensorCfg)
+      sensor.frame.name = "base_link"
+      sensor.pattern = mdp.ElevatedGridPatternCfg(
+        size=(1.6, 1.0),
+        resolution=0.1,
+        z_offset=1.25,
+      )
+      sensor.include_geom_groups = (0,)
+
+  base_crash_cfg = ContactSensorCfg(
+    name="base_ground_crash",
+    primary=ContactMatch(
+      mode="geom",
+      entity="robot",
+      pattern=r"^base\d+_collision$",
+    ),
+    secondary=ContactMatch(mode="body", pattern="terrain"),
+    fields=("found", "force"),
+    reduce="none",
+    num_slots=1,
+    history_length=4,
+  )
+  cfg.scene.sensors = (cfg.scene.sensors or ()) + (base_crash_cfg,)
+
+  assert cfg.scene.terrain is not None
+  cfg.scene.terrain.terrain_type = "generator"
+  cfg.scene.terrain.terrain_generator = mdp.make_as2_climb_v2_terrain_cfg(play=play)
+  cfg.scene.terrain.max_init_terrain_level = None
+  cfg.episode_length_s = 14.0 if not play else int(1e9)
+
+  # +-27 deg yaw jitter (+-0.48 rad) across straight and angled approaches.
+  cfg.events["reset_base"].params["pose_range"] = {
+    "x": (-0.10, 0.10),
+    "y": (-0.70, 0.70),
+    "z": (0.0, 0.0),
+    "yaw": (-0.48, 0.48),
+  }
+
+  twist_cmd = cfg.commands["twist"]
+  assert isinstance(twist_cmd, UniformVelocityCommandCfg)
+  twist_cmd.heading_command = False
+  twist_cmd.ranges.heading = None
+  twist_cmd.rel_standing_envs = 0.20
+  twist_cmd.rel_forward_envs = 0.50
+  twist_cmd.resampling_time_range = (2.5, 5.0)
+  twist_cmd.ranges.lin_vel_x = (-0.15, 0.85)
+  twist_cmd.ranges.lin_vel_y = (-0.25, 0.25)
+  twist_cmd.ranges.ang_vel_z = (-0.65, 0.65)
+
+  # Full 6-row terrain distribution every iter (no demotion trap from reverse/standstill envs).
+  cfg.curriculum = {}
+
+  cfg.events["reset_robot_joints"].params["position_range"] = (-0.08, 0.08)
+  if not play and "push_robot" in cfg.events:
+    cfg.events["push_robot"].interval_range_s = (6.0, 9.0)
+    cfg.events["push_robot"].params["velocity_range"] = {
+      "x": (-0.22, 0.22),
+      "y": (-0.22, 0.22),
+      "z": (-0.08, 0.08),
+      "roll": (-0.22, 0.22),
+      "pitch": (-0.22, 0.22),
+      "yaw": (-0.30, 0.30),
+    }
+
+  cfg.terminations["fell_over"].params["limit_angle"] = 1.31  # 75 deg
+  cfg.terminations["illegal_contact"] = TerminationTermCfg(
+    func=mdp.illegal_contact,
+    params={"sensor_name": base_crash_cfg.name, "force_threshold": 55.0},
+  )
+
+  site_names = ("FR", "FL", "RR", "RL")
+  cfg.rewards["track_linear_velocity"] = RewardTermCfg(
+    func=mdp.track_linear_velocity_climb_v2,
+    weight=9.0,
+    params={"command_name": "twist", "std_tight": 0.28, "std_wide": 0.45},
+  )
+  cfg.rewards["climb_upward_progress"] = RewardTermCfg(
+    func=mdp.climb_upward_progress,
+    weight=2.2,
+    params={"command_name": "twist"},
+  )
+  cfg.rewards["track_angular_velocity"].weight = 3.2
+  cfg.rewards["track_angular_velocity"].params["std"] = 0.28
+  cfg.rewards["standstill_calm"] = RewardTermCfg(
+    func=mdp.climb_v2_standstill_calm,
+    weight=4.0,
+    params={"command_name": "twist", "command_threshold": 0.10},
+  )
+  cfg.rewards["body_orientation_l2"] = RewardTermCfg(
+    func=mdp.climb_roll_and_excess_pitch_l2,
+    weight=-1.0,
+    params={"free_pitch_deg": 34.0},
+  )
+  cfg.rewards["body_ang_vel"].weight = -0.08
+  cfg.rewards["climb_base_clearance"] = RewardTermCfg(
+    func=mdp.climb_base_clearance,
+    weight=2.0,
+    params={
+      "target_height": 0.35,
+      "sigma": 0.065,
+      "asset_cfg": SceneEntityCfg("robot", site_names=site_names, preserve_order=True),
+    },
+  )
+  cfg.rewards["feet_stumble"] = RewardTermCfg(
+    func=mdp.climb_v2_feet_stumble,
+    weight=-0.10,
+    params={"sensor_name": "feet_ground_contact", "ratio": 2.2, "min_xy_force_n": 12.0},
+  )
+  cfg.rewards["nonfoot_scrape"] = RewardTermCfg(
+    func=mdp.climb_nonfoot_contact_penalty,
+    weight=-0.15,
+    params={"sensor_name": "nonfoot_ground_touch", "force_threshold": 25.0},
+  )
+  cfg.rewards["pose"].weight = 0.12
+  cfg.rewards["pose"].params["std_walking"] = {
+    r".*(FR|FL|RR|RL)_hip_joint.*": 0.32,
+    r".*(FR|FL|RR|RL)_thigh_joint.*": 0.90,
+    r".*(FR|FL|RR|RL)_calf_joint.*": 1.05,
+  }
+  cfg.rewards["pose"].params["std_running"] = cfg.rewards["pose"].params["std_walking"]
+  cfg.rewards.pop("foot_gait", None)
+  cfg.rewards.pop("stand_still", None)
+  cfg.rewards["foot_clearance"].params["target_height"] = 0.24
+  cfg.rewards["foot_clearance"].weight = -0.12
+  cfg.rewards["foot_slip"].weight = -0.12
+  cfg.rewards["dof_torques_l2"] = RewardTermCfg(
+    func=mdp.joint_torques_l2,
+    weight=-2.0e-5,
+  )
+  cfg.rewards["torque_headroom"] = RewardTermCfg(
+    func=mdp.climb_v2_torque_headroom,
+    weight=-0.8,
+    params={"margin": 0.86},
+  )
+  cfg.rewards["action_l2"] = RewardTermCfg(
+    func=mdp.climb_v2_action_l2,
+    weight=-0.015,
+  )
+  cfg.rewards["action_rate_l2"].weight = -0.016
+  cfg.rewards["action_acc_l2"] = RewardTermCfg(
+    func=mdp.action_acc_l2,
+    weight=-0.002,
+  )
+  cfg.rewards["joint_acc_l2"].weight = -1.5e-7
+  cfg.rewards["soft_landing"].weight = -1.5e-4
+  cfg.rewards["is_terminated"].weight = -10.0
+
+  return cfg

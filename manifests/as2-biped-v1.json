@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Biped",
   "license": "Apache-2.0",
   "robot": "unitree_as2",
-  "release_tag": "v0.1.0",
+  "release_tag": "v0.2.0",
   "created_utc": "2026-12-29T08:02:35Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "2f5a4a4ee9965a9856bf7ccdacb662a89040ab495fcf21cbeca219f2f683d432",

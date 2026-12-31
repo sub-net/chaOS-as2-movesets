@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Base-Height",
   "license": "Apache-2.0",
   "robot": "unitree_as2",
-  "release_tag": "v0.1.0",
+  "release_tag": "v0.2.0",
   "created_utc": "2026-12-31T06:58:57Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "1864ca801273971d89df6fe0cac7c205f9613838ed7a5e211ed33928c7faceff",

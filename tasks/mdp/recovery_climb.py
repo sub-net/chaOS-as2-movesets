@@ -385,14 +385,17 @@ def recovery_joint_vel_l2(
 class StraightStairClimbTerrainCfg(SubTerrainCfg):
   """Continuous straight ascending/descending staircase corridor (no flat pit to circle in).
 
-  Starts with a short 0.9 m launch pad at x=0.5..1.4 m (center spawn at x=0.95 m, y=sy/2),
-  immediately followed by consecutive stairs along +X (with optional flat landings and
-  reverse/lateral freedom) spanning 16..30 cm risers and 32..40 cm treads.
+  Starts with a launch pad at x=0..pad_len, immediately followed by consecutive stairs
+  along +X spanning 12..30 cm risers and 28..40 cm treads.
   """
 
   step_height_range: tuple[float, float] = (0.16, 0.30)
   step_width: float = 0.36
   descending: bool = False
+  pad_len: float = 1.40
+  tail_margin: float = 1.60
+  max_steps: int | None = None
+  spawn_back_offset: float = 0.55
 
   def function(
     self, difficulty: float, spec: mujoco.MjSpec, rng: np.random.Generator
@@ -406,12 +409,15 @@ class StraightStairClimbTerrainCfg(SubTerrainCfg):
     )
     geoms: list[TerrainGeometry] = []
 
-    pad_len = 1.40
-    n_steps = max(4, int((sx - pad_len - 1.60) / self.step_width))
+    pad_len = self.pad_len
+    n_steps = max(4, int((sx - pad_len - self.tail_margin) / self.step_width))
+    if self.max_steps is not None:
+      n_steps = min(self.max_steps, n_steps)
     total_h = n_steps * step_h
+    spawn_x = max(0.85, pad_len - self.spawn_back_offset)
 
     if not self.descending:
-      # Short approach floor (x in [0, pad_len], top at z=0).
+      # Approach floor strictly inside [0, pad_len], top at z=0.
       g_pad = body.add_geom(
         type=mujoco.mjtGeom.mjGEOM_BOX,
         pos=(0.5 * pad_len, y_c, -0.20),
@@ -439,9 +445,9 @@ class StraightStairClimbTerrainCfg(SubTerrainCfg):
         group=0,
       )
       geoms.append(TerrainGeometry(geom=g_top, color=(0.24, 0.56, 0.38, 1.0)))
-      origin = np.array([0.85, y_c, 0.0], dtype=np.float64)
+      origin = np.array([spawn_x, y_c, 0.0], dtype=np.float64)
     else:
-      # Top launch pad (top at z = total_h), descending along +X down to z = 0.
+      # Top launch pad strictly inside [0, pad_len] (top at z = total_h), descending along +X.
       g_pad = body.add_geom(
         type=mujoco.mjtGeom.mjGEOM_BOX,
         pos=(0.5 * pad_len, y_c, 0.5 * total_h - 0.10),
@@ -469,17 +475,108 @@ class StraightStairClimbTerrainCfg(SubTerrainCfg):
         group=0,
       )
       geoms.append(TerrainGeometry(geom=g_bot, color=(0.34, 0.38, 0.44, 1.0)))
-      origin = np.array([0.85, y_c, total_h], dtype=np.float64)
+      origin = np.array([spawn_x, y_c, total_h], dtype=np.float64)
 
     return TerrainOutput(origin=origin, geometries=geoms)
 
 
 @dataclass(kw_only=True)
+class StairBridgeTerrainCfg(SubTerrainCfg):
+  """Up-and-over stair bridge corridor strictly inside [0, sx]: pad -> up -> deck -> down -> exit."""
+
+  step_height_range: tuple[float, float] = (0.14, 0.26)
+  step_width: float = 0.34
+  num_steps_per_side: int = 5
+  deck_len: float = 1.40
+  pad_len: float = 3.20
+
+  def function(
+    self, difficulty: float, spec: mujoco.MjSpec, rng: np.random.Generator
+  ) -> TerrainOutput:
+    del rng
+    body = spec.body("terrain")
+    sx, sy = self.size
+    y_c = 0.5 * sy
+    step_h = self.step_height_range[0] + difficulty * (
+      self.step_height_range[1] - self.step_height_range[0]
+    )
+    n_steps = self.num_steps_per_side
+    top_h = n_steps * step_h
+    geoms: list[TerrainGeometry] = []
+
+    pad_len = self.pad_len
+    spawn_x = max(0.85, pad_len - 0.55)
+
+    # Approach pad strictly inside [0, pad_len].
+    g_pad = body.add_geom(
+      type=mujoco.mjtGeom.mjGEOM_BOX,
+      pos=(0.5 * pad_len, y_c, -0.20),
+      size=(0.5 * pad_len, 0.5 * sy, 0.20),
+      group=0,
+    )
+    geoms.append(TerrainGeometry(geom=g_pad, color=(0.34, 0.38, 0.44, 1.0)))
+
+    # Ascending steps.
+    for k in range(n_steps):
+      h = (k + 1) * step_h
+      x_c = pad_len + (k + 0.5) * self.step_width
+      g = body.add_geom(
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        pos=(x_c, y_c, 0.5 * h - 0.10),
+        size=(0.5 * self.step_width, 0.5 * sy, 0.5 * h + 0.10),
+        group=0,
+      )
+      shade = 0.28 + 0.04 * (k % 3)
+      geoms.append(TerrainGeometry(geom=g, color=(shade, 0.46 + 0.02 * k, 0.56, 1.0)))
+
+    # Flat top bridge deck.
+    deck_x0 = pad_len + n_steps * self.step_width
+    g_deck = body.add_geom(
+      type=mujoco.mjtGeom.mjGEOM_BOX,
+      pos=(deck_x0 + 0.5 * self.deck_len, y_c, 0.5 * top_h - 0.10),
+      size=(0.5 * self.deck_len, 0.5 * sy, 0.5 * top_h + 0.10),
+      group=0,
+    )
+    geoms.append(TerrainGeometry(geom=g_deck, color=(0.24, 0.56, 0.38, 1.0)))
+
+    # Descending steps.
+    dn_x0 = deck_x0 + self.deck_len
+    for k in range(n_steps - 1):
+      h = max(0.05, top_h - (k + 1) * step_h)
+      x_c = dn_x0 + (k + 0.5) * self.step_width
+      g = body.add_geom(
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        pos=(x_c, y_c, 0.5 * h - 0.10),
+        size=(0.5 * self.step_width, 0.5 * sy, 0.5 * h + 0.10),
+        group=0,
+      )
+      shade = 0.30 + 0.04 * (k % 3)
+      geoms.append(TerrainGeometry(geom=g, color=(shade, 0.42, 0.54, 1.0)))
+
+    # Exit landing pad strictly inside [exit_x0, sx].
+    exit_x0 = dn_x0 + (n_steps - 1) * self.step_width
+    exit_len = max(1.0, sx - exit_x0)
+    g_exit = body.add_geom(
+      type=mujoco.mjtGeom.mjGEOM_BOX,
+      pos=(exit_x0 + 0.5 * exit_len, y_c, -0.20),
+      size=(0.5 * exit_len, 0.5 * sy, 0.20),
+      group=0,
+    )
+    geoms.append(TerrainGeometry(geom=g_exit, color=(0.34, 0.38, 0.44, 1.0)))
+
+    origin = np.array([spawn_x, y_c, 0.0], dtype=np.float64)
+    return TerrainOutput(origin=origin, geometries=geoms)
+
+
+@dataclass(kw_only=True)
 class StraightRampBermTerrainCfg(SubTerrainCfg):
-  """Continuous straight steep ramp / berm corridor (14..26.5 deg uphill or downhill)."""
+  """Continuous straight steep ramp / berm corridor strictly inside [0, sx]."""
 
   slope_deg_range: tuple[float, float] = (14.0, 26.5)
   descending: bool = False
+  pad_len: float = 1.30
+  tail_margin: float = 1.50
+  max_ramp_run: float | None = None
 
   def function(
     self, difficulty: float, spec: mujoco.MjSpec, rng: np.random.Generator
@@ -494,11 +591,14 @@ class StraightRampBermTerrainCfg(SubTerrainCfg):
     theta = math.radians(deg)
     geoms: list[TerrainGeometry] = []
 
-    pad_len = 1.30
-    ramp_run = sx - pad_len - 1.50
+    pad_len = self.pad_len
+    ramp_run = sx - pad_len - self.tail_margin
+    if self.max_ramp_run is not None:
+      ramp_run = min(self.max_ramp_run, ramp_run)
     ramp_len = ramp_run / math.cos(theta)
     top_h = ramp_run * math.tan(theta)
     thick = 0.32
+    spawn_x = max(0.80, pad_len - 0.50)
 
     if not self.descending:
       g_pad = body.add_geom(
@@ -528,7 +628,7 @@ class StraightRampBermTerrainCfg(SubTerrainCfg):
         group=0,
       )
       geoms.append(TerrainGeometry(geom=g_top, color=(0.24, 0.56, 0.38, 1.0)))
-      origin = np.array([0.80, y_c, 0.0], dtype=np.float64)
+      origin = np.array([spawn_x, y_c, 0.0], dtype=np.float64)
     else:
       g_pad = body.add_geom(
         type=mujoco.mjtGeom.mjGEOM_BOX,
@@ -557,7 +657,7 @@ class StraightRampBermTerrainCfg(SubTerrainCfg):
         group=0,
       )
       geoms.append(TerrainGeometry(geom=g_bot, color=(0.34, 0.38, 0.44, 1.0)))
-      origin = np.array([0.80, y_c, top_h], dtype=np.float64)
+      origin = np.array([spawn_x, y_c, top_h], dtype=np.float64)
 
     return TerrainOutput(origin=origin, geometries=geoms)
 
@@ -732,3 +832,231 @@ def climb_nonfoot_contact_penalty(
     return (force_mag > force_threshold).any(dim=-1).float().sum(dim=-1)
   assert data.found is not None
   return (data.found > 0).float().sum(dim=-1)
+
+
+# ---------------------------------------------------------------------------
+# 3. Smooth Bidirectional Stair & Steep-Slope Climb V2 (234D)
+# ---------------------------------------------------------------------------
+
+
+def make_as2_climb_v2_terrain_cfg(play: bool = False) -> TerrainGeneratorCfg:
+  """Bidirectional full-envelope terrain grid for smooth AS2 Climb V2.
+
+  Uses ``curriculum=False`` across 6 difficulty rows (27->30 cm high-riser ascending stairs,
+  18->26 cm standard ascending stairs, 16->24 cm descending stairs, up-and-over stair
+  bridges, and 16->25.5 deg ramps) so every training batch practices the full height/slope
+  envelope simultaneously without negative-vx reverse/standstill curriculum demotion traps.
+  """
+  return TerrainGeneratorCfg(
+    size=(12.0, 4.5),
+    border_width=2.0,
+    num_rows=6 if not play else 3,
+    num_cols=12 if not play else 6,
+    curriculum=False,
+    sub_terrains={
+      "stairs_up_30": StraightStairClimbTerrainCfg(
+        proportion=0.22,
+        step_height_range=(0.27, 0.30),
+        step_width=0.34,
+        descending=False,
+        pad_len=2.80,
+        tail_margin=2.20,
+        max_steps=8,
+        spawn_back_offset=0.38,
+      ),
+      "stairs_up_20_26": StraightStairClimbTerrainCfg(
+        proportion=0.22,
+        step_height_range=(0.18, 0.26),
+        step_width=0.34,
+        descending=False,
+        pad_len=2.80,
+        tail_margin=2.20,
+        max_steps=8,
+        spawn_back_offset=0.38,
+      ),
+      "stairs_down_34": StraightStairClimbTerrainCfg(
+        proportion=0.22,
+        step_height_range=(0.16, 0.24),
+        step_width=0.34,
+        descending=True,
+        pad_len=2.80,
+        tail_margin=2.20,
+        max_steps=8,
+        spawn_back_offset=0.38,
+      ),
+      "stair_bridge": StairBridgeTerrainCfg(
+        proportion=0.14,
+        step_height_range=(0.16, 0.24),
+        step_width=0.34,
+        num_steps_per_side=5,
+        deck_len=1.40,
+        pad_len=2.80,
+      ),
+      "ramp_up": StraightRampBermTerrainCfg(
+        proportion=0.10,
+        slope_deg_range=(16.0, 25.5),
+        descending=False,
+        pad_len=2.80,
+        tail_margin=2.00,
+        max_ramp_run=5.0,
+      ),
+      "ramp_down": StraightRampBermTerrainCfg(
+        proportion=0.10,
+        slope_deg_range=(16.0, 25.5),
+        descending=True,
+        pad_len=2.80,
+        tail_margin=2.00,
+        max_ramp_run=5.0,
+      ),
+    },
+    add_lights=True,
+  )
+
+
+def climb_v2_corridor_levels(
+  env: ManagerBasedRlEnv,
+  env_ids: torch.Tensor,
+  asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+) -> torch.Tensor:
+  """Promote bidirectional climb envs on clean traversal/survival; demote only on early fall."""
+  asset: Entity = env.scene[asset_cfg.name]
+  terrain = env.scene.terrain
+  assert terrain is not None
+  dx = asset.data.root_link_pos_w[env_ids, 0] - env.scene.env_origins[env_ids, 0]
+  survived = env.episode_length_buf[env_ids] >= int(0.88 * env.max_episode_length)
+  move_up = (dx > 1.2) | (survived & (dx > 0.5))
+  early_term = env.episode_length_buf[env_ids] < int(0.85 * env.max_episode_length)
+  move_down = early_term & (dx < 0.4) & (~move_up)
+  if env.common_step_counter == 0:
+    move_up = torch.zeros_like(move_up)
+    move_down = torch.zeros_like(move_down)
+  terrain.update_env_origins(env_ids, move_up, move_down)
+  return torch.mean(terrain.terrain_levels.float())
+
+
+def track_linear_velocity_climb_v2(
+  env: ManagerBasedRlEnv,
+  std_tight: float = 0.28,
+  std_wide: float = 0.42,
+  command_name: str = "twist",
+  asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+) -> torch.Tensor:
+  """Clean bidirectional terrain-slope horizontal velocity tracking (no upward-only +Z bribe).
+
+  Tracks forward, reverse, lateral, and standstill commands smoothly across ascending/descending
+  stairs and 14-25 deg ramps without penalizing natural vertical velocity v_z. Strong
+  bidirectional anti-stall prevents freezing at stair edges.
+  """
+  asset: Entity = env.scene[asset_cfg.name]
+  command = env.command_manager.get_command(command_name)
+  assert command is not None
+
+  quat_w = asset.data.root_link_quat_w
+  fwd_b = torch.zeros(env.num_envs, 3, device=env.device, dtype=quat_w.dtype)
+  fwd_b[:, 0] = 1.0
+  fwd_w = quat_apply(quat_w, fwd_b)
+  fwd_xy = fwd_w[:, :2]
+  fwd_xy = fwd_xy / torch.clamp(torch.norm(fwd_xy, dim=-1, keepdim=True), min=1e-6)
+  left_xy = torch.stack((-fwd_xy[:, 1], fwd_xy[:, 0]), dim=-1)
+
+  vel_xy_w = asset.data.root_link_lin_vel_w[:, :2]
+  v_fwd = torch.sum(vel_xy_w * fwd_xy, dim=-1)
+  v_left = torch.sum(vel_xy_w * left_xy, dim=-1)
+  xy_err_sq = torch.square(command[:, 0] - v_fwd) + torch.square(command[:, 1] - v_left)
+
+  # Yaw-rate fidelity gate prevents yaw-dodging stairs while keeping turning crisp.
+  wz_err_sq = torch.square(asset.data.root_link_ang_vel_b[:, 2] - command[:, 2])
+  yaw_ok = torch.exp(-wz_err_sq / (0.34**2))
+
+  # Strong bidirectional directional progress (works symmetrically for +vx, -vx, and lateral).
+  cmd_xy = command[:, :2]
+  cmd_speed = torch.norm(cmd_xy, dim=-1)
+  cmd_dir = cmd_xy / torch.clamp(cmd_speed.unsqueeze(-1), min=1e-6)
+  v_along = v_fwd * cmd_dir[:, 0] + v_left * cmd_dir[:, 1]
+  moving = (cmd_speed > 0.12).float()
+  standing = ((cmd_speed + torch.abs(command[:, 2])) <= 0.10).float()
+  progress_ratio = torch.clamp(v_along / torch.clamp(cmd_speed, min=0.20), -0.5, 1.15)
+  stall_pen = moving * torch.clamp(0.70 - progress_ratio, min=0.0)
+  stand_drift_pen = standing * (torch.square(v_fwd) + torch.square(v_left))
+
+  z_gain = asset.data.root_link_pos_w[:, 2] - env.scene.env_origins[:, 2] - 0.32
+  env.extras["log"]["Metrics/climb_v2_vx_mean"] = torch.mean(v_fwd)
+  env.extras["log"]["Metrics/climb_v2_vel_err_mean"] = torch.mean(
+    torch.sqrt(xy_err_sq + 1e-8)
+  )
+  env.extras["log"]["Metrics/climb_v2_z_gain_m"] = torch.mean(z_gain)
+
+  kernel = 0.75 * torch.exp(-xy_err_sq / (std_tight**2)) + 0.25 * torch.exp(
+    -xy_err_sq / (std_wide**2)
+  )
+  return yaw_ok * (kernel + 0.75 * moving * progress_ratio) - 1.80 * stall_pen - 4.0 * stand_drift_pen
+
+
+def climb_v2_feet_stumble(
+  env: ManagerBasedRlEnv,
+  sensor_name: str = "feet_ground_contact",
+  ratio: float = 2.0,
+  min_xy_force_n: float = 8.0,
+) -> torch.Tensor:
+  """Penalize horizontal foot riser kicks where ||F_xy|| > ratio * |F_z| (world frame)."""
+  sensor: ContactSensor = env.scene[sensor_name]
+  assert sensor.data.force is not None
+  force = sensor.data.force  # [B, 4, 3] in global frame (reduce="netforce")
+  f_xy = torch.norm(force[..., :2], dim=-1)
+  f_z = torch.abs(force[..., 2])
+  active = (f_xy > min_xy_force_n).float()
+  stumble_hit = ((f_xy > ratio * f_z) & (f_xy > min_xy_force_n)).float()
+  excess = torch.clamp((f_xy - ratio * f_z) / 30.0, 0.0, 2.0) * active
+  env.extras["log"]["Metrics/climb_v2_stumble_rate"] = stumble_hit.any(dim=-1).float().mean()
+  return torch.sum(0.5 * stumble_hit + 0.5 * excess, dim=-1)
+
+
+def climb_v2_standstill_calm(
+  env: ManagerBasedRlEnv,
+  command_name: str = "twist",
+  command_threshold: float = 0.08,
+  asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+) -> torch.Tensor:
+  """Reward rock-steady mid-staircase stop-hold and penalize drift when commanded velocity is zero."""
+  asset: Entity = env.scene[asset_cfg.name]
+  command = env.command_manager.get_command(command_name)
+  assert command is not None
+  total_cmd = torch.norm(command[:, :2], dim=-1) + torch.abs(command[:, 2])
+  standing = (total_cmd <= command_threshold).float()
+  v_sq = torch.sum(torch.square(asset.data.root_link_lin_vel_w), dim=-1)
+  w_sq = torch.sum(torch.square(asset.data.root_link_ang_vel_b), dim=-1)
+  dq_sq = torch.mean(torch.square(asset.data.joint_vel), dim=-1)
+  return standing * (
+    torch.exp(-v_sq / 0.03 - w_sq / 0.15 - dq_sq / 0.8) - 1.5 * v_sq - 0.3 * w_sq
+  )
+
+
+def climb_v2_torque_headroom(
+  env: ManagerBasedRlEnv,
+  margin: float = 0.60,
+  asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+) -> torch.Tensor:
+  """Strong soft-hinge penalty on actuator torques exceeding ``margin`` fraction of [60, 60, 90] N·m."""
+  asset: Entity = env.scene[asset_cfg.name]
+  if not hasattr(env, "_climb_v2_effort_limits"):
+    limits = [
+      90.0 if "calf" in name else 60.0 for name in asset.actuator_names
+    ]
+    env._climb_v2_effort_limits = torch.tensor(
+      limits, device=env.device, dtype=torch.float32
+    ).unsqueeze(0)
+  frac = torch.abs(asset.data.actuator_force) / env._climb_v2_effort_limits
+  peak_frac = torch.max(frac, dim=-1).values
+  env.extras["log"]["Metrics/climb_v2_peak_torque_frac"] = torch.mean(peak_frac)
+  excess = torch.clamp(frac - margin, min=0.0)
+  peak_excess = torch.clamp(peak_frac - (margin + 0.08), min=0.0)
+  return torch.sum(torch.square(excess), dim=-1) + 4.0 * torch.square(peak_excess)
+
+
+def climb_v2_action_l2(env: ManagerBasedRlEnv) -> torch.Tensor:
+  """Penalize extreme raw policy action spikes (|a| > 3.6 -> joint-stop torque slams)."""
+  act = env.action_manager.action
+  excess = torch.clamp(torch.abs(act) - 3.6, min=0.0)
+  return 0.05 * torch.sum(torch.square(act), dim=-1) + 2.0 * torch.sum(
+    torch.square(excess), dim=-1
+  )

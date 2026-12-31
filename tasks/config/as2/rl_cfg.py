@@ -196,3 +196,19 @@ def unitree_as2_climb_ppo_runner_cfg() -> RslRlOnPolicyRunnerCfg:
   cfg.save_interval = 250
   cfg.max_iterations = 1400
   return cfg
+
+
+def unitree_as2_climb_v2_ppo_runner_cfg() -> RslRlOnPolicyRunnerCfg:
+  """Create RL runner configuration for smooth bidirectional Unitree AS2 234D Climb v2."""
+  cfg = unitree_as2_ppo_runner_cfg()
+  cfg.experiment_name = "as2_climb_v2"
+  cfg.actor.distribution_cfg = {
+    "class_name": "GaussianDistribution",
+    "init_std": 0.55,
+    "std_type": "scalar",
+  }
+  cfg.algorithm.learning_rate = 6.0e-4
+  cfg.algorithm.entropy_coef = 0.0025
+  cfg.save_interval = 200
+  cfg.max_iterations = 800
+  return cfg

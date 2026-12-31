@@ -5,6 +5,7 @@ from .env_cfgs import (
   unitree_as2_backflip_env_cfg,
   unitree_as2_biped_env_cfg,
   unitree_as2_climb_env_cfg,
+  unitree_as2_climb_v2_env_cfg,
   unitree_as2_flat_env_cfg,
   unitree_as2_handstand_env_cfg,
   unitree_as2_lie_down_env_cfg,
@@ -20,6 +21,7 @@ from .rl_cfg import (
   unitree_as2_backflip_ppo_runner_cfg,
   unitree_as2_biped_ppo_runner_cfg,
   unitree_as2_climb_ppo_runner_cfg,
+  unitree_as2_climb_v2_ppo_runner_cfg,
   unitree_as2_handstand_ppo_runner_cfg,
   unitree_as2_lie_down_ppo_runner_cfg,
   unitree_as2_ppo_runner_cfg,
@@ -132,6 +134,14 @@ register_mjlab_task(
   env_cfg=unitree_as2_climb_env_cfg(),
   play_env_cfg=unitree_as2_climb_env_cfg(play=True),
   rl_cfg=unitree_as2_climb_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-AS2-Climb-V2",
+  env_cfg=unitree_as2_climb_v2_env_cfg(),
+  play_env_cfg=unitree_as2_climb_v2_env_cfg(play=True),
+  rl_cfg=unitree_as2_climb_v2_ppo_runner_cfg(),
   runner_cls=VelocityOnPolicyRunner,
 )
 
