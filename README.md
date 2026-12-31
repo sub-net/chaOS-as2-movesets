@@ -2,9 +2,9 @@
 
 Open **Apache-2.0** Unitree AS2 reinforcement-learning moveset library for **chaOS**, MuJoCo, and WebAssembly simulation.
 
-**Interactive browser playground (all 16 policies live in MuJoCo WASM):** [https://otb6.at/lab/](https://otb6.at/lab/)
+**Interactive browser playground (all 16 policies live in MuJoCo WASM):** [https://chaos.sub-net.at/racing](https://chaos.sub-net.at/racing)
 
-**Catalog & community portal:** [https://chaos.exil.es/robotics](https://chaos.exil.es/robotics)
+**Catalog & community portal:** [https://chaos.sub-net.at/robotics](https://chaos.sub-net.at/robotics)
 
 ---
 
