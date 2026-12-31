@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "policy_id": "as2-side-gait-v1",
+  "slot": "side_gait",
+  "name": "Roll-Tilted Side Gait",
+  "category": "posture",
+  "task_id": "Unitree-AS2-Side-Gait",
+  "license": "Apache-2.0",
+  "robot": "unitree_as2",
+  "release_tag": "v0.1.0",
+  "created_utc": "2026-12-31T07:41:15Z",
+  "onnx_file": "policy.onnx",
+  "onnx_sha256": "2a29d61df43d9109f5bb13223c980507e8c9e914e233cbe5919ca789fc7a8465",
+  "onnx_bytes": 766416,
+  "mlp_bin_file": "side_gait.mlp.bin",
+  "mlp_bin_sha256": "9e569efebe455de51aaa1a909edbafe6464fca4b0e7e1d8a3f0336dde6cb44fe",
+  "mlp_bin_bytes": 385024,
+  "fp16_max_abs_err": 0.001615,
+  "policy_mode": "side-48d",
+  "obs_dim": 48,
+  "act_dim": 12,
+  "control_hz": 50,
+  "sim_dt_s": 0.005,
+  "decimation": 4,
+  "phase_mode": "command_gated",
+  "phase_period": 0.6,
+  "joint_order_policy": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "joint_order_sdk": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint"
+  ],
+  "policy_to_sdk_map": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    6,
+    7,
+    8
+  ],
+  "sdk_to_policy_map": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    6,
+    7,
+    8
+  ],
+  "default_joint_pos_policy": [
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8
+  ],
+  "action_scale": 0.35,
+  "kp_policy": [
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0
+  ],
+  "kd_policy": [
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0
+  ],
+  "effort_limit_nm_policy": [
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0
+  ],
+  "kp_hip_thigh_calf": [
+    40.0,
+    40.0,
+    60.0
+  ],
+  "kd_hip_thigh_calf": [
+    2.0,
+    2.0,
+    3.0
+  ],
+  "effort_limit_hip_thigh_calf_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "hardware_effort_limit_hip_thigh_calf_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "onnx_metadata": {
+    "run_path": "local",
+    "joint_names": "FL_hip_joint,FL_thigh_joint,FL_calf_joint,FR_hip_joint,FR_thigh_joint,FR_calf_joint,RL_hip_joint,RL_thigh_joint,RL_calf_joint,RR_hip_joint,RR_thigh_joint,RR_calf_joint",
+    "joint_stiffness": "40.000,40.000,60.000,40.000,40.000,60.000,40.000,40.000,60.000,40.000,40.000,60.000",
+    "joint_damping": "2.000,2.000,3.000,2.000,2.000,3.000,2.000,2.000,3.000,2.000,2.000,3.000",
+    "default_joint_pos": "-0.100,0.900,-1.800,0.100,0.900,-1.800,-0.100,0.900,-1.800,0.100,0.900,-1.800",
+    "command_names": "twist,roll_tilt",
+    "observation_names": "base_ang_vel,projected_gravity,command,phase,joint_pos,joint_vel,actions,target_roll_tilt",
+    "observation_terms_scale": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_flatten_history_dim": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_history_length": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_clip": "-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf",
+    "action_scale": "0.35",
+    "joint_effort_limit": "60.000,60.000,90.000,60.000,60.000,90.000,60.000,60.000,90.000,60.000,60.000,90.000",
+    "phase_mode": "command_gated",
+    "phase_period": "0.6"
+  },
+  "extra_obs_contract": {
+    "task_id": "Unitree-AS2-Side-Gait",
+    "obs_dim": 48,
+    "base_obs_dim": 47,
+    "velocity_command_bounds": {
+      "vx_mps": [
+        -0.6,
+        0.8
+      ],
+      "vy_mps": [
+        -0.4,
+        0.4
+      ],
+      "vyaw_radps": [
+        -1.0,
+        1.0
+      ]
+    },
+    "extra_inputs": [
+      {
+        "index": 47,
+        "name": "target_roll_rad",
+        "unit": "rad",
+        "scale": 1.0,
+        "min": -0.4,
+        "max": 0.4,
+        "default": 0.0
+      }
+    ]
+  },
+  "training_summary": {
+    "policy_id": "as2-side-gait-v1",
+    "task_id": "Unitree-AS2-Side-Gait",
+    "iter": 950,
+    "num_envs": 2048,
+    "seed": 42,
+    "steps_per_sec": 36037,
+    "elapsed_s": 1295.7,
+    "onnx_bytes": 766416,
+    "final_metrics": {
+      "Metrics/side_roll_err": 0.013087786734104156,
+      "Metrics/side_pitch_abs": 0.01118437573313713,
+      "Metrics/slip_velocity_mean": 0.47881025075912476,
+      "Metrics/landing_force_mean": 103.6441421508789,
+      "Episode_Reward/side_alive": 1.5000048875808716,
+      "Episode_Reward/track_side_roll": 7.2367424964904785,
+      "Episode_Reward/side_orientation_l2": -0.0024570575915277004,
+      "Episode_Reward/side_base_height": 1.9606220722198486,
+      "Episode_Reward/track_linear_velocity": 3.6077327728271484,
+      "Episode_Reward/track_angular_velocity": 1.8331902027130127,
+      "Episode_Reward/foot_gait": 0.3398214876651764,
+      "Episode_Reward/foot_clearance": -0.046866368502378464,
+      "Episode_Reward/foot_slip": -0.36913812160491943,
+      "Episode_Reward/nonfoot_contact": 0.0,
+      "Episode_Reward/body_ang_vel": -0.028531119227409363,
+      "Episode_Reward/soft_landing": -0.028364459052681923,
+      "Episode_Reward/joint_acc_l2": -0.020085183903574944,
+      "Episode_Reward/joint_pos_limits": 0.0,
+      "Episode_Reward/action_rate_l2": -0.10679154843091965,
+      "Episode_Reward/is_terminated": 0.0,
+      "Episode_Metrics/mean_action_acc": 0.8513312935829163,
+      "Metrics/twist/error_vel_xy": 0.17229026556015015,
+      "Metrics/twist/error_vel_yaw": 0.2743929922580719,
+      "Metrics/roll_tilt/roll_err_abs": 0.014126300811767578,
+      "Episode_Termination/time_out": 4.0,
+      "Episode_Termination/fell_over": 0.0,
+      "Episode_Termination/illegal_contact": 0.0
+    },
+    "gpu": "Tesla T4",
+    "completed_utc": "2026-12-31T07:40:57Z"
+  },
+  "rollout_verification": {
+    "policy": "as2-side-gait-v1",
+    "obs_dim": 48,
+    "act_dim": 12,
+    "fp16_max_abs_err": 0.001915,
+    "passed": true,
+    "total_falls": 0,
+    "total_nan_inf": 0,
+    "mean_roll_err_rad": 0.0047,
+    "trials": [
+      {
+        "trial": "roll_pos_035_fwd",
+        "target_roll_rad": 0.35,
+        "cmd_vel": [
+          0.6,
+          0.0,
+          0.0
+        ],
+        "mean_roll_rad": 0.3552,
+        "mean_roll_err_rad": 0.0053,
+        "mean_abs_pitch_rad": 0.0096,
+        "dx_m": 2.393,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "roll_neg_035_fwd",
+        "target_roll_rad": -0.35,
+        "cmd_vel": [
+          0.6,
+          0.0,
+          0.0
+        ],
+        "mean_roll_rad": -0.3508,
+        "mean_roll_err_rad": 0.0042,
+        "mean_abs_pitch_rad": 0.017,
+        "dx_m": 2.319,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "roll_pos_040_fwd",
+        "target_roll_rad": 0.4,
+        "cmd_vel": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "mean_roll_rad": 0.4047,
+        "mean_roll_err_rad": 0.0047,
+        "mean_abs_pitch_rad": 0.0063,
+        "dx_m": 1.701,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "roll_neg_040_fwd",
+        "target_roll_rad": -0.4,
+        "cmd_vel": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "mean_roll_rad": -0.3985,
+        "mean_roll_err_rad": 0.0041,
+        "mean_abs_pitch_rad": 0.017,
+        "dx_m": 1.658,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "level_000_fwd",
+        "target_roll_rad": 0.0,
+        "cmd_vel": [
+          0.7,
+          0.0,
+          0.0
+        ],
+        "mean_roll_rad": 0.0003,
+        "mean_roll_err_rad": 0.0056,
+        "mean_abs_pitch_rad": 0.0152,
+        "dx_m": 2.69,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "dynamic_roll_flip",
+        "target_roll_rad": [
+          0.35,
+          -0.35
+        ],
+        "cmd_vel": [
+          0.5,
+          0.15,
+          0.3
+        ],
+        "mean_roll_err_rad": 0.0046,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      }
+    ],
+    "preview_image": "previews/as2_side_gait_v1_contact.png"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "policy_id": "as2-trunk-jump-v3",
+  "slot": "trunk_jump",
+  "name": "74 cm Vehicle Trunk Jump-In",
+  "category": "utility",
+  "task_id": "Unitree-AS2-Trunk-Jump-Courtyard",
+  "license": "Apache-2.0",
+  "robot": "unitree_as2",
+  "release_tag": "v0.1.0",
+  "created_utc": "2026-12-30T12:37:12Z",
+  "onnx_file": "policy.onnx",
+  "onnx_sha256": "5028f6d02a81c619fe7f40be08451003a057d8bd72a75e6cfe3ffdd7c26b7b5d",
+  "onnx_bytes": 1148819,
+  "mlp_bin_file": "trunk_jump.mlp.bin",
+  "mlp_bin_sha256": "81ad2e87d81741a5860439af97d11cd7fdffebf28815734ae5c4fd8430564bbf",
+  "mlp_bin_bytes": 576972,
+  "fp16_max_abs_err": 0.001458,
+  "policy_mode": "rough-234d",
+  "obs_dim": 234,
+  "act_dim": 12,
+  "control_hz": 50,
+  "sim_dt_s": 0.005,
+  "decimation": 4,
+  "phase_mode": "command_gated",
+  "phase_period": 0.6,
+  "joint_order_policy": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "joint_order_sdk": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint"
+  ],
+  "policy_to_sdk_map": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    6,
+    7,
+    8
+  ],
+  "sdk_to_policy_map": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    6,
+    7,
+    8
+  ],
+  "default_joint_pos_policy": [
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8
+  ],
+  "action_scale": 0.5,
+  "kp_policy": [
+    40.0,
+    50.0,
+    75.0,
+    40.0,
+    50.0,
+    75.0,
+    40.0,
+    50.0,
+    75.0,
+    40.0,
+    50.0,
+    75.0
+  ],
+  "kd_policy": [
+    2.0,
+    2.5,
+    3.5,
+    2.0,
+    2.5,
+    3.5,
+    2.0,
+    2.5,
+    3.5,
+    2.0,
+    2.5,
+    3.5
+  ],
+  "effort_limit_nm_policy": [
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0
+  ],
+  "kp_hip_thigh_calf": [
+    40.0,
+    50.0,
+    75.0
+  ],
+  "kd_hip_thigh_calf": [
+    2.0,
+    2.5,
+    3.5
+  ],
+  "effort_limit_hip_thigh_calf_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "hardware_effort_limit_hip_thigh_calf_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "onnx_metadata": {
+    "run_path": "local",
+    "joint_names": "FL_hip_joint,FL_thigh_joint,FL_calf_joint,FR_hip_joint,FR_thigh_joint,FR_calf_joint,RL_hip_joint,RL_thigh_joint,RL_calf_joint,RR_hip_joint,RR_thigh_joint,RR_calf_joint",
+    "joint_stiffness": "40.000,50.000,75.000,40.000,50.000,75.000,40.000,50.000,75.000,40.000,50.000,75.000",
+    "joint_damping": "2.000,2.500,3.500,2.000,2.500,3.500,2.000,2.500,3.500,2.000,2.500,3.500",
+    "default_joint_pos": "-0.100,0.900,-1.800,0.100,0.900,-1.800,-0.100,0.900,-1.800,0.100,0.900,-1.800",
+    "command_names": "twist",
+    "observation_names": "base_ang_vel,projected_gravity,command,phase,joint_pos,joint_vel,actions,height_scan",
+    "observation_terms_scale": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,0.200",
+    "observation_terms_flatten_history_dim": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_history_length": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_clip": "-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf",
+    "action_scale": "0.5",
+    "joint_effort_limit": "60.000,60.000,90.000,60.000,60.000,90.000,60.000,60.000,90.000,60.000,60.000,90.000",
+    "phase_mode": "command_gated",
+    "phase_period": "0.6"
+  },
+  "height_scan": {
+    "dim": 187,
+    "size_m": [
+      1.6,
+      1.0
+    ],
+    "resolution_m": 0.1,
+    "ray_alignment": "yaw",
+    "max_distance_m": 5.0,
+    "scale": 0.2,
+    "z_offset_m": 1.25,
+    "include_geom_groups": [
+      0
+    ],
+    "indexing": "xy"
+  },
+  "training_summary": {
+    "task_id": "Unitree-AS2-Trunk-Jump-Courtyard",
+    "checkpoint_iter": 2599
+  },
+  "rollout_verification": {
+    "passed": true,
+    "sill_height_m": 0.74,
+    "courtyard_slope_deg": [
+      3.9,
+      3.2
+    ],
+    "feet_on_trunk": 4,
+    "upright_cos": 0.997,
+    "overhead_hits": 0,
+    "t_done_s": 2.34,
+    "fp16_max_abs_err": 0.001458,
+    "preview_image": "previews/full_lifecycle_contact.png"
+  }
+}

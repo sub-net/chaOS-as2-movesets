@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "policy_id": "as2-euler-pose-v1",
+  "slot": "euler_pose",
+  "name": "3-Axis Euler Body Pose",
+  "category": "posture",
+  "task_id": "Unitree-AS2-Euler-Pose",
+  "license": "Apache-2.0",
+  "robot": "unitree_as2",
+  "release_tag": "v0.1.0",
+  "created_utc": "2026-12-31T07:19:34Z",
+  "onnx_file": "policy.onnx",
+  "onnx_sha256": "762c7fd5333e4d50a37e48007197d02dcd522bb706fb9df931884b023458646e",
+  "onnx_bytes": 770530,
+  "mlp_bin_file": "euler_pose.mlp.bin",
+  "mlp_bin_sha256": "44c9a91cae10d73095172cdaa9aa70d692e225b06c17e77ea470d8b4b97b658c",
+  "mlp_bin_bytes": 387088,
+  "fp16_max_abs_err": 0.003572,
+  "policy_mode": "euler-50d",
+  "obs_dim": 50,
+  "act_dim": 12,
+  "control_hz": 50,
+  "sim_dt_s": 0.005,
+  "decimation": 4,
+  "phase_mode": "command_gated",
+  "phase_period": 0.6,
+  "joint_order_policy": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "joint_order_sdk": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint"
+  ],
+  "policy_to_sdk_map": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    6,
+    7,
+    8
+  ],
+  "sdk_to_policy_map": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    6,
+    7,
+    8
+  ],
+  "default_joint_pos_policy": [
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8
+  ],
+  "action_scale": 0.35,
+  "kp_policy": [
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0
+  ],
+  "kd_policy": [
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0
+  ],
+  "effort_limit_nm_policy": [
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0
+  ],
+  "kp_hip_thigh_calf": [
+    40.0,
+    40.0,
+    60.0
+  ],
+  "kd_hip_thigh_calf": [
+    2.0,
+    2.0,
+    3.0
+  ],
+  "effort_limit_hip_thigh_calf_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "hardware_effort_limit_hip_thigh_calf_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "onnx_metadata": {
+    "run_path": "local",
+    "joint_names": "FL_hip_joint,FL_thigh_joint,FL_calf_joint,FR_hip_joint,FR_thigh_joint,FR_calf_joint,RL_hip_joint,RL_thigh_joint,RL_calf_joint,RR_hip_joint,RR_thigh_joint,RR_calf_joint",
+    "joint_stiffness": "40.000,40.000,60.000,40.000,40.000,60.000,40.000,40.000,60.000,40.000,40.000,60.000",
+    "joint_damping": "2.000,2.000,3.000,2.000,2.000,3.000,2.000,2.000,3.000,2.000,2.000,3.000",
+    "default_joint_pos": "-0.100,0.900,-1.800,0.100,0.900,-1.800,-0.100,0.900,-1.800,0.100,0.900,-1.800",
+    "command_names": "twist,euler_pose",
+    "observation_names": "base_ang_vel,projected_gravity,command,phase,joint_pos,joint_vel,actions,target_euler_pose",
+    "observation_terms_scale": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_flatten_history_dim": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_history_length": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_clip": "-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf",
+    "action_scale": "0.35",
+    "joint_effort_limit": "60.000,60.000,90.000,60.000,60.000,90.000,60.000,60.000,90.000,60.000,60.000,90.000",
+    "phase_mode": "command_gated",
+    "phase_period": "0.6"
+  },
+  "extra_obs_contract": {
+    "task_id": "Unitree-AS2-Euler-Pose",
+    "obs_dim": 50,
+    "base_obs_dim": 47,
+    "velocity_command_bounds": {
+      "vx_mps": [
+        0.0,
+        0.0
+      ],
+      "vy_mps": [
+        0.0,
+        0.0
+      ],
+      "vyaw_radps": [
+        0.0,
+        0.0
+      ]
+    },
+    "extra_inputs": [
+      {
+        "index": 47,
+        "name": "target_roll_rad",
+        "unit": "rad",
+        "scale": 1.0,
+        "min": -0.3,
+        "max": 0.3,
+        "default": 0.0
+      },
+      {
+        "index": 48,
+        "name": "target_pitch_rad",
+        "unit": "rad",
+        "scale": 1.0,
+        "min": -0.5,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "index": 49,
+        "name": "target_yaw_rad",
+        "unit": "rad",
+        "scale": 1.0,
+        "min": -0.3,
+        "max": 0.3,
+        "default": 0.0
+      }
+    ]
+  },
+  "training_summary": {
+    "policy_id": "as2-euler-pose-v1",
+    "task_id": "Unitree-AS2-Euler-Pose",
+    "iter": 800,
+    "num_envs": 2048,
+    "seed": 42,
+    "steps_per_sec": 33622,
+    "elapsed_s": 1169.5,
+    "onnx_bytes": 770530,
+    "final_metrics": {
+      "Metrics/euler_roll_err": 0.010888398624956608,
+      "Metrics/euler_pitch_err": 0.013997670263051987,
+      "Metrics/euler_yaw_err": 0.009068270213901997,
+      "Metrics/euler_mean_err": 0.011318112723529339,
+      "Metrics/euler_feet_planted": 3.91015625,
+      "Episode_Reward/euler_alive": 2.499985933303833,
+      "Episode_Reward/euler_track": 10.444938659667969,
+      "Episode_Reward/euler_angle_l2": -0.0052139637991786,
+      "Episode_Reward/euler_height": 3.413942813873291,
+      "Episode_Reward/euler_feet_planted": 3.9520273208618164,
+      "Episode_Reward/euler_foot_anchor": 2.590177536010742,
+      "Episode_Reward/euler_base_still": 2.387279510498047,
+      "Episode_Reward/euler_calm": 1.3625760078430176,
+      "Episode_Reward/nonfoot_contact": 0.0,
+      "Episode_Reward/joint_acc_l2": -0.0010696651879698038,
+      "Episode_Reward/joint_pos_limits": 0.0,
+      "Episode_Reward/action_rate_l2": -0.019351506605744362,
+      "Episode_Reward/is_terminated": 0.0,
+      "Episode_Metrics/mean_action_acc": 0.4482499063014984,
+      "Metrics/twist/error_vel_xy": 0.032615210860967636,
+      "Metrics/twist/error_vel_yaw": 0.11062373220920563,
+      "Metrics/euler_pose/roll_err_abs": 0.008212471380829811,
+      "Metrics/euler_pose/pitch_err_abs": 0.007464504335075617,
+      "Metrics/euler_pose/yaw_err_abs": 0.004473018925637007,
+      "Episode_Termination/time_out": 5.0,
+      "Episode_Termination/fell_over": 0.0,
+      "Episode_Termination/illegal_contact": 0.0
+    },
+    "gpu": "Tesla T4",
+    "completed_utc": "2026-12-31T07:19:08Z"
+  },
+  "rollout_verification": {
+    "policy": "as2-euler-pose-v1",
+    "obs_dim": 50,
+    "act_dim": 12,
+    "fp16_max_abs_err": 0.001883,
+    "passed": true,
+    "total_falls": 0,
+    "total_nan_inf": 0,
+    "mean_angle_err_rad": 0.004,
+    "mean_feet_planted": 4.0,
+    "trials": [
+      {
+        "trial": "neutral",
+        "target_rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roll_err_rad": 0.0034,
+        "pitch_err_rad": 0.0039,
+        "yaw_err_rad": 0.0043,
+        "yaw_err_world_rad": 0.0078,
+        "mean_angle_err_rad": 0.0039,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0105,
+        "base_xy_drift_m": 0.0042,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "roll_pos_030",
+        "target_rpy_rad": [
+          0.3,
+          0.0,
+          0.0
+        ],
+        "roll_err_rad": 0.001,
+        "pitch_err_rad": 0.0035,
+        "yaw_err_rad": 0.0005,
+        "yaw_err_world_rad": 0.0017,
+        "mean_angle_err_rad": 0.0017,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0069,
+        "base_xy_drift_m": 0.0019,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "roll_neg_030",
+        "target_rpy_rad": [
+          -0.3,
+          0.0,
+          0.0
+        ],
+        "roll_err_rad": 0.0009,
+        "pitch_err_rad": 0.0032,
+        "yaw_err_rad": 0.0053,
+        "yaw_err_world_rad": 0.0018,
+        "mean_angle_err_rad": 0.0031,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0114,
+        "base_xy_drift_m": 0.0041,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "pitch_pos_048",
+        "target_rpy_rad": [
+          0.0,
+          0.48,
+          0.0
+        ],
+        "roll_err_rad": 0.002,
+        "pitch_err_rad": 0.0007,
+        "yaw_err_rad": 0.0029,
+        "yaw_err_world_rad": 0.0024,
+        "mean_angle_err_rad": 0.0019,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0393,
+        "base_xy_drift_m": 0.0181,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "pitch_neg_048",
+        "target_rpy_rad": [
+          0.0,
+          -0.48,
+          0.0
+        ],
+        "roll_err_rad": 0.0007,
+        "pitch_err_rad": 0.0065,
+        "yaw_err_rad": 0.0051,
+        "yaw_err_world_rad": 0.0205,
+        "mean_angle_err_rad": 0.0041,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0302,
+        "base_xy_drift_m": 0.0298,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "yaw_pos_028",
+        "target_rpy_rad": [
+          0.0,
+          0.0,
+          0.28
+        ],
+        "roll_err_rad": 0.0069,
+        "pitch_err_rad": 0.0046,
+        "yaw_err_rad": 0.0089,
+        "yaw_err_world_rad": 0.0129,
+        "mean_angle_err_rad": 0.0068,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0159,
+        "base_xy_drift_m": 0.0007,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "yaw_neg_028",
+        "target_rpy_rad": [
+          0.0,
+          0.0,
+          -0.28
+        ],
+        "roll_err_rad": 0.0049,
+        "pitch_err_rad": 0.0022,
+        "yaw_err_rad": 0.0015,
+        "yaw_err_world_rad": 0.0107,
+        "mean_angle_err_rad": 0.0029,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0227,
+        "base_xy_drift_m": 0.0059,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "multi_axis_pos",
+        "target_rpy_rad": [
+          0.24,
+          0.34,
+          0.22
+        ],
+        "roll_err_rad": 0.0024,
+        "pitch_err_rad": 0.0058,
+        "yaw_err_rad": 0.0067,
+        "yaw_err_world_rad": 0.0676,
+        "mean_angle_err_rad": 0.0049,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0365,
+        "base_xy_drift_m": 0.0069,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "multi_axis_neg",
+        "target_rpy_rad": [
+          -0.24,
+          -0.34,
+          -0.22
+        ],
+        "roll_err_rad": 0.0073,
+        "pitch_err_rad": 0.0095,
+        "yaw_err_rad": 0.0039,
+        "yaw_err_world_rad": 0.039,
+        "mean_angle_err_rad": 0.0069,
+        "mean_feet_planted": 4.0,
+        "max_foot_drift_m": 0.0297,
+        "base_xy_drift_m": 0.0308,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      }
+    ],
+    "preview_image": "previews/as2_euler_pose_v1_contact.png"
+  }
+}

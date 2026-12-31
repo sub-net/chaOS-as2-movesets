@@ -1,0 +1,132 @@
+# chaOS-as2-movesets
+
+Open **Apache-2.0** Unitree AS2 reinforcement-learning moveset library for **chaOS**, MuJoCo, and WebAssembly simulation.
+
+**Interactive browser playground (all 16 policies live in MuJoCo WASM):** [https://otb6.at/lab/](https://otb6.at/lab/)
+
+---
+
+## Moveset Catalog (`v0.1.0` — 16 Verified Policies)
+
+All 16 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 quadruped (`20.7 kg` real `as2.xml`, `[60, 60, 90] N·m` hip/thigh/calf hardware effort limits, `50 Hz` control loop at `sim_dt = 0.005 s`, `decimation = 4`). Machine-readable metadata lives in [catalog.json](catalog.json) and per-policy contracts in [manifests/](manifests/).
+
+| Policy ID | Category | Obs → Act | `kp` (H/T/C) | `kd` (H/T/C) | Scale | Effort Limit (N·m) | Real MuJoCo Verification |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `as2-flat-v1` | locomotion | `47 → 12` | `40/40/60` | `2/2/3` | `0.25` | `50/50/75`* | `0` falls, `15.28 m` patrol (`5.78°` RMS tilt), `-172°` 180° turn (`0 N` wall force) |
+| `as2-rough-v2` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.25` | `50/50/75`* | `0` falls, terrain level `3.25`, `vx ∈ [-1.2, 3.0] m/s`, `375.5` ep len |
+| `as2-climb-v1` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `5/5` arenas (`20/26/30 cm` stairs + `22°/25°` ramps), `+1.72 m` max Z gain |
+| `as2-recovery-v1` | recovery | `47 → 12` | `40/40/60` | `2/2/3` | `0.50` | `60/60/90` | `12/12` poses (`100%`) flat & `12°` slope, `0.62 s` mean recovery, `gz = -0.993` |
+| `as2-base-height-v1` | posture | `48 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `0` falls, `2.6 mm` mean error across `[0.18, 0.38] m`, `0` overhead beam hits |
+| `as2-euler-pose-v1` | posture | `50 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `0` falls, `0.004 rad` mean 3-axis error (`4.0/4` feet planted) |
+| `as2-side-gait-v1` | posture | `48 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `0` falls, `0.0047 rad` mean roll error across `[-0.4, +0.4] rad` while walking |
+| `as2-lie-down-v1` | posture | `47 → 12` | `40/50/75` | `2/2.5/3.5` | `0.50` | `60/60/90` | `0.156 m` body height (`0.284 m` total), `upright_cos = 1.0`, `0` roof hits |
+| `as2-biped-v1` | expressive | `47 → 12` | `40/40/60` | `2/2/3` | `0.25` | `50/50/75`* | `74.4°` pitch, `0.584 m` base height, `0.741 m` front foot Z, `0%` front contact |
+| `as2-handstand-v1` | expressive | `47 → 12` | `40/50/75` | `2/2.5/3.5` | `0.50` | `60/60/90` | `0` falls, `72.7°` pitch down, `0.681 m` hind foot Z, `100%` front support, `0.57 m` walk |
+| `as2-sit-wave-v1` | expressive | `47 → 12` | `40/50/75` | `2/2.5/3.5` | `0.50` | `60/60/90` | `0` falls, `39.6°` pitch up, `0.638 m` FR paw Z, `0.152 m` wave p2p, `100%` rear planted |
+| `as2-backflip-v1` | acrobatics | `47 → 12` | `40/50/75` | `2/2.5/3.5` | `0.50` | `60/60/90` | `5/5` (`100%`), `376.0°` mean rotation, `0.773 m` peak Z, `0` crashes |
+| `as2-front-flip-v1` | acrobatics | `47 → 12` | `40/40/60` | `2/2/3` | `0.50` | `60/60/90` | `5/5` (`100%`), `363.9°` mean rotation, `1.018 m` peak Z, `gz = -1.00`, `0` crashes |
+| `as2-gap-jump-v1` | acrobatics | `234 → 12` | `40/40/60` | `2/2/3` | `0.45` | `60/60/90` | `5/5` (`100%`) over `0.50–0.80 m` open trenches (`0.75 m` pit depth) |
+| `as2-trunk-jump-v3` | utility | `234 → 12` | `40/50/75` | `2/2.5/3.5` | `0.50` | `60/60/90` | `0.74 m` sill vault on sloped approach, `4/4` feet landed in `2.34 s`, `0` roof hits |
+| `as2-trunk-exit-v1` | utility | `234 → 12` | `40/50/75` | `2/2.5/3.5` | `0.50` | `60/60/90` | `0.74 m` trunk drop-out, `4/4` feet on sloped ground, `upright_cos = 0.999`, `0` hits |
+
+*\*Early baseline policies (`as2-flat-v1`, `as2-rough-v2`, `as2-biped-v1`) were trained under a conservative `[50, 50, 75] N·m` cap and execute safely within the AS2 `[60, 60, 90] N·m` hardware actuator limits (`as2.xml`).*
+
+---
+
+## MuJoCo Verification Previews
+
+| Recovery (`12/12`, `0.62 s`) | Stairs & Ramps (`5/5`, `30 cm` / `25°`) |
+| :---: | :---: |
+| ![All-Pose Recovery](previews/as2_recovery_v1_contact.png) | ![Stairs and Ramp Climb](previews/as2_climb_v1_contact.png) |
+
+| Front Flip (`5/5`, `364°`) | Gap / Trench Jump (`5/5`, `0.50–0.80 m`) |
+| :---: | :---: |
+| ![Front Flip](previews/as2_front_flip_v1_contact.png) | ![Gap Jump](previews/as2_gap_jump_v1_contact.png) |
+
+| Base Height (`2.6 mm` err) | 3-Axis Euler Pose (`0.004 rad` err) |
+| :---: | :---: |
+| ![Base Height](previews/as2_base_height_v1_contact.png) | ![Euler Pose](previews/as2_euler_pose_v1_contact.png) |
+
+| Side Gait (`±0.40 rad` roll) | Backflip (`5/5`, `376°`) |
+| :---: | :---: |
+| ![Side Gait](previews/as2_side_gait_v1_contact.png) | ![Backflip](previews/backflip_v1_contact.png) |
+
+| Handstand Walk (`72.7°`) | Sit & Wave (`39.6°`) |
+| :---: | :---: |
+| ![Handstand](previews/handstand_v1_contact.png) | ![Sit and Wave](previews/sit_wave_v1_contact.png) |
+
+![Full Trunk Lifecycle](previews/full_lifecycle_contact.png)
+
+---
+
+## Download `v0.1.0` Weights
+
+Raw `.onnx` and quantized FP16 `.mlp.bin` weights are attached to the **`v0.1.0`** release rather than stored in git history:
+
+- **Primary (Forgejo):** `https://git.exil.es/chaos/chaOS-as2-movesets/releases/tag/v0.1.0`
+- **Mirror (GitHub):** `https://github.com/sub-net/chaOS-as2-movesets/releases/tag/v0.1.0`
+
+### Release Bundles
+
+1. **`chaOS-as2-movesets-v0.1.0-onnx.tar.zst`** — All 16 full-precision FP32 `policy.onnx` networks, scrubbed `manifest.json` files, and `SHA256SUMS.txt`.
+2. **`chaOS-as2-movesets-v0.1.0-wasm-mlp.tar.zst`** — All 16 compact `AS2M` FP16 quantized `*.mlp.bin` networks (`max |err| ≤ 0.0051` vs FP32 ONNX) for browser WASM / embedded inference, plus `catalog.json` and `SHA256SUMS.txt`.
+
+```bash
+# Download and verify ONNX bundle (replace URL with GitHub mirror if preferred)
+BASE="https://git.exil.es/chaos/chaOS-as2-movesets/releases/download/v0.1.0"
+curl -fLO "$BASE/SHA256SUMS.txt"
+curl -fLO "$BASE/chaOS-as2-movesets-v0.1.0-onnx.tar.zst"
+curl -fLO "$BASE/chaOS-as2-movesets-v0.1.0-wasm-mlp.tar.zst"
+sha256sum -c SHA256SUMS.txt
+
+# Extract
+tar --zstd -xf chaOS-as2-movesets-v0.1.0-onnx.tar.zst
+tar --zstd -xf chaOS-as2-movesets-v0.1.0-wasm-mlp.tar.zst
+```
+
+---
+
+## Observation & Control Contract
+
+- **Control loop:** `50 Hz` (`sim_dt = 0.005 s`, `decimation = 4`).
+- **Actuator target:** `q_target = default_joint_pos + action_scale * action`.
+- **Default joint pose (policy order `FL, FR, RL, RR`):** `[-0.1, 0.9, -1.8, 0.1, 0.9, -1.8, -0.1, 0.9, -1.8, 0.1, 0.9, -1.8] rad`.
+- **Joint order mapping:**
+  - Policy order: `FL_{hip,thigh,calf}, FR_{hip,thigh,calf}, RL_{hip,thigh,calf}, RR_{hip,thigh,calf}`
+  - Unitree SDK / `as2.xml` order: `FR_{hip,thigh,calf}, FL_{hip,thigh,calf}, RR_{hip,thigh,calf}, RL_{hip,thigh,calf}`
+  - Index permutation (`policy_to_sdk_map` & `sdk_to_policy_map`): `[3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]`
+- **Observation vectors:**
+  - **47D base:** `base_ang_vel (3)`, `projected_gravity (3)`, `command [vx, vy, vyaw] (3)`, `phase [sin, cos] (2)`, `joint_pos_rel (12)`, `joint_vel_rel (12)`, `last_action (12)`.
+  - **48D / 50D posture-conditioned:** 47D base + explicit scalar targets (`target_base_height_m` for `as2-base-height-v1`, `target_roll_rad` for `as2-side-gait-v1`, or `[roll, pitch, yaw]` rad for `as2-euler-pose-v1`). See `extra_obs_contract` in each manifest.
+  - **234D perception:** 47D base + `187D` yaw-aligned height scan (`1.6 m × 1.0 m` at `0.1 m` resolution, `17 × 11` grid, `scale = 0.2`, `max_distance = 5.0 m`, `z_offset_m` specified in each manifest).
+- **`AS2M` `.mlp.bin` format:** 4-byte ASCII magic `AS2M` + little-endian `uint32` metadata byte length + UTF-8 JSON header (layer dimensions, ELU activations, `obs_norm` offsets, `kp/kd`, `action_scale`, `effort_limit`, `phase_mode`) + packed binary payload (`f32` obs normalizer & biases, `f16` row-major layer weights).
+
+---
+
+## Repository Layout
+
+```text
+chaOS-as2-movesets/
+├── catalog.json          # Machine-readable index of all 16 policies + hashes + metrics
+├── manifests/            # Per-policy JSON contracts (obs/act/gains/ONNX metadata/rollout metrics)
+├── tasks/                # Scrubbed unitree_rl_mjlab AS2 task configs & MDP reward modules
+│   ├── config/as2/       # env_cfgs.py, rl_cfg.py, lab_posture_cfgs.py, lab_acrobatics_cfgs.py
+│   └── mdp/              # rewards, biped, sports, recovery_climb, lab_posture, lab_acrobatics, trunk_jump
+├── previews/             # Verified MuJoCo rollout contact sheets
+├── CONTRIBUTING.md       # Community moveset submission & verification specification
+├── LICENSE               # Apache License 2.0
+└── NOTICE                # Third-party attributions
+```
+
+---
+
+## Hardware Safety Warning
+
+The Unitree AS2 actuators deliver up to **`90 N·m`** peak torque on calf joints (`[60, 60, 90] N·m` hip/thigh/calf). Keep hands, clothing, and tools clear of all 12 joints whenever the battery is installed. Always validate new or modified policies in simulation first and use a safety gantry and hardware e-stop for real-robot bring-up.
+
+---
+
+## Contributing & License
+
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) for the community moveset submission specification, manifest schema, and MuJoCo verification gates. Development happens on [git.exil.es/chaos/chaOS-as2-movesets](https://git.exil.es/chaos/chaOS-as2-movesets) (GitHub is a mirror).
+- **License:** Licensed under the **Apache License, Version 2.0** ([LICENSE](LICENSE)). See [NOTICE](NOTICE) for attributions to `unitree_rl_mjlab` (Apache-2.0), `unitree_mujoco` `as2.xml` (BSD-3-Clause), and MuJoCo (Apache-2.0).

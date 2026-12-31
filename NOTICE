@@ -1,0 +1,31 @@
+chaOS-as2-movesets
+Copyright 2026 Sub-Net e.U.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Third-Party Attributions
+========================
+
+1. unitree_rl_mjlab
+   Copyright 2016-2026 YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")
+   License: Apache License, Version 2.0
+   Source: https://github.com/unitreerobotics/unitree_rl_mjlab
+   Used as the reinforcement learning training framework and base task/MDP
+   architecture for the Unitree AS2 task configurations in tasks/.
+
+2. unitree_mujoco (Unitree AS2 robot description as2.xml)
+   Copyright (c) 2016-2024 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")
+   License: BSD 3-Clause License
+   Source: https://github.com/unitreerobotics/unitree_mujoco
+   Used for Unitree AS2 rigid-body dynamics, kinematics, joint ordering, and
+   verification rollouts in MuJoCo.
+
+3. MuJoCo
+   Copyright DeepMind Technologies Limited
+   License: Apache License, Version 2.0
+   Source: https://github.com/google-deepmind/mujoco
+   Used for physics simulation and standalone rollout verification.

@@ -1,0 +1,855 @@
+{
+  "schema_version": 1,
+  "repository": "chaOS-as2-movesets",
+  "release_tag": "v0.1.0",
+  "license": "Apache-2.0",
+  "robot": "unitree_as2",
+  "robot_mass_kg": 20.7,
+  "hardware_effort_limit_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "demo_url": "https://otb6.at/lab/",
+  "source_url": "https://git.exil.es/chaos/chaOS-as2-movesets",
+  "mirror_url": "https://github.com/sub-net/chaOS-as2-movesets",
+  "policy_count": 16,
+  "policies": [
+    {
+      "id": "as2-flat-v1",
+      "slot": "flat",
+      "name": "Flat Velocity Locomotion",
+      "category": "locomotion",
+      "task_id": "Unitree-AS2-Flat",
+      "policy_mode": "flat-47d",
+      "obs_dim": 47,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.25,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        50.0,
+        50.0,
+        75.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-flat-v1.json",
+      "onnx_sha256": "3d04233f883a036ed43b43f1bce4b12fa3c61eb0aa1c487fdb4cd5b6fa65b930",
+      "onnx_bytes": 764148,
+      "mlp_bin_file": "flat.mlp.bin",
+      "mlp_bin_sha256": "e74b750d3ba298dfacb6d2d45ec9249da7b38591423966f6e09f0c7a4dacabae",
+      "mlp_bin_bytes": 383988,
+      "fp16_max_abs_err": 0.001321,
+      "preview_image": null,
+      "metrics": {
+        "passed": true,
+        "falls": 0,
+        "mean_reward": 55.46,
+        "mean_ep_len": 987.35,
+        "yard_patrol_rms_tilt_deg": 5.78,
+        "trunk_turn_180_yaw_deg": -172.0
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-rough-v2",
+      "slot": "rough",
+      "name": "Rough Terrain Locomotion",
+      "category": "locomotion",
+      "task_id": "Unitree-AS2-Rough-Fast",
+      "policy_mode": "rough-234d",
+      "obs_dim": 234,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.25,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        50.0,
+        50.0,
+        75.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-rough-v2.json",
+      "onnx_sha256": "ee0f38d8872249c15833583002d8a3dfb1f73ba547eded60932a0fd2b047c46a",
+      "onnx_bytes": 1148664,
+      "mlp_bin_file": "rough.mlp.bin",
+      "mlp_bin_sha256": "011f35e018db5e8157a2968c2b439f9eecee6850c3bb186b441e3b0c64c4db77",
+      "mlp_bin_bytes": 576980,
+      "fp16_max_abs_err": 0.001821,
+      "preview_image": null,
+      "metrics": {
+        "passed": true,
+        "falls": 0,
+        "terrain_level": 3.25,
+        "vx_range_mps": [
+          -1.2,
+          3.0
+        ],
+        "mean_ep_len": 375.52
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-climb-v1",
+      "slot": "climb",
+      "name": "Stairs & Steep Ramp Climb",
+      "category": "locomotion",
+      "task_id": "Unitree-AS2-Climb",
+      "policy_mode": "rough-234d",
+      "obs_dim": 234,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.35,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-climb-v1.json",
+      "onnx_sha256": "8b315baf56e87f122aa95dff738d0746008292d6e636bd5a1a2d1b1abc435fa6",
+      "onnx_bytes": 1148821,
+      "mlp_bin_file": "climb.mlp.bin",
+      "mlp_bin_sha256": "a51efa13e047dac3fea193f320486b23147c7168482cec80d15e2d9c58b29e01",
+      "mlp_bin_bytes": 576980,
+      "fp16_max_abs_err": 0.001775,
+      "preview_image": "previews/as2_climb_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "success_rate": 1.0,
+        "arenas_passed": "5/5",
+        "max_step_height_m": 0.3,
+        "max_ramp_deg": 25.0,
+        "max_z_gain_m": 1.721
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-recovery-v1",
+      "slot": "recovery",
+      "name": "All-Pose Fall Recovery",
+      "category": "recovery",
+      "task_id": "Unitree-AS2-Recovery",
+      "policy_mode": "flat-47d",
+      "obs_dim": 47,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.5,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-recovery-v1.json",
+      "onnx_sha256": "e98768907e9ce462a344f760440e4e937fc5fbec0cd55dba70ca1cc3bcd33482",
+      "onnx_bytes": 764305,
+      "mlp_bin_file": "recovery.mlp.bin",
+      "mlp_bin_sha256": "436fbfd602992c9e1313a855a8c5662abbf2ce30d97299f99964bfed374f14ca",
+      "mlp_bin_bytes": 383980,
+      "fp16_max_abs_err": 0.005025,
+      "preview_image": "previews/as2_recovery_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "success_rate": 1.0,
+        "trials_passed": "12/12",
+        "mean_recover_time_s": 0.62,
+        "mean_settle_gz": -0.9927,
+        "max_slope_deg": 12.0
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-base-height-v1",
+      "slot": "base_height",
+      "name": "Variable Base Height Walk",
+      "category": "posture",
+      "task_id": "Unitree-AS2-Base-Height",
+      "policy_mode": "height-48d",
+      "obs_dim": 48,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.35,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-base-height-v1.json",
+      "onnx_sha256": "1864ca801273971d89df6fe0cac7c205f9613838ed7a5e211ed33928c7faceff",
+      "onnx_bytes": 766420,
+      "mlp_bin_file": "base_height.mlp.bin",
+      "mlp_bin_sha256": "8cfadf8440ae495d5fb9abd318e6f0867df59602ada0850d4b8468bc0f249dbe",
+      "mlp_bin_bytes": 385028,
+      "fp16_max_abs_err": 0.003507,
+      "preview_image": "previews/as2_base_height_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "falls": 0,
+        "mean_height_err_m": 0.0026,
+        "height_range_m": [
+          0.18,
+          0.38
+        ],
+        "beam_hits": 0
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-euler-pose-v1",
+      "slot": "euler_pose",
+      "name": "3-Axis Euler Body Pose",
+      "category": "posture",
+      "task_id": "Unitree-AS2-Euler-Pose",
+      "policy_mode": "euler-50d",
+      "obs_dim": 50,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.35,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-euler-pose-v1.json",
+      "onnx_sha256": "762c7fd5333e4d50a37e48007197d02dcd522bb706fb9df931884b023458646e",
+      "onnx_bytes": 770530,
+      "mlp_bin_file": "euler_pose.mlp.bin",
+      "mlp_bin_sha256": "44c9a91cae10d73095172cdaa9aa70d692e225b06c17e77ea470d8b4b97b658c",
+      "mlp_bin_bytes": 387088,
+      "fp16_max_abs_err": 0.003572,
+      "preview_image": "previews/as2_euler_pose_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "falls": 0,
+        "mean_angle_err_rad": 0.004,
+        "mean_feet_planted": 4.0,
+        "roll_range_rad": [
+          -0.3,
+          0.3
+        ],
+        "pitch_range_rad": [
+          -0.5,
+          0.5
+        ],
+        "yaw_range_rad": [
+          -0.3,
+          0.3
+        ]
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-side-gait-v1",
+      "slot": "side_gait",
+      "name": "Roll-Tilted Side Gait",
+      "category": "posture",
+      "task_id": "Unitree-AS2-Side-Gait",
+      "policy_mode": "side-48d",
+      "obs_dim": 48,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.35,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-side-gait-v1.json",
+      "onnx_sha256": "2a29d61df43d9109f5bb13223c980507e8c9e914e233cbe5919ca789fc7a8465",
+      "onnx_bytes": 766416,
+      "mlp_bin_file": "side_gait.mlp.bin",
+      "mlp_bin_sha256": "9e569efebe455de51aaa1a909edbafe6464fca4b0e7e1d8a3f0336dde6cb44fe",
+      "mlp_bin_bytes": 385024,
+      "fp16_max_abs_err": 0.001615,
+      "preview_image": "previews/as2_side_gait_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "falls": 0,
+        "mean_roll_err_rad": 0.0047,
+        "roll_range_rad": [
+          -0.4,
+          0.4
+        ]
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-lie-down-v1",
+      "slot": "lie_down",
+      "name": "Compact Lie-Down & Rest",
+      "category": "posture",
+      "task_id": "Unitree-AS2-Lie-Down",
+      "policy_mode": "flat-47d",
+      "obs_dim": 47,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.5,
+      "kp": [
+        40.0,
+        50.0,
+        75.0
+      ],
+      "kd": [
+        2.0,
+        2.5,
+        3.5
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-lie-down-v1.json",
+      "onnx_sha256": "0c77eacdfe696866a422023503144c7f45cf3a42bdd43ff88c322934152a1724",
+      "onnx_bytes": 764304,
+      "mlp_bin_file": "lie_down.mlp.bin",
+      "mlp_bin_sha256": "dd1fd651b12d297260ec5a545693fcd0e5707bcbaa17adc1547673e34248ce07",
+      "mlp_bin_bytes": 383980,
+      "fp16_max_abs_err": 0.000907,
+      "preview_image": "previews/full_lifecycle_contact.png",
+      "metrics": {
+        "passed": true,
+        "body_h_above_deck_m": 0.156,
+        "total_h_above_deck_m": 0.284,
+        "upright_cos": 1.0,
+        "overhead_hits": 0
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-biped-v1",
+      "slot": "biped",
+      "name": "Hind-Leg Biped Walk",
+      "category": "expressive",
+      "task_id": "Unitree-AS2-Biped",
+      "policy_mode": "flat-47d",
+      "obs_dim": 47,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.25,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        50.0,
+        50.0,
+        75.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-biped-v1.json",
+      "onnx_sha256": "2f5a4a4ee9965a9856bf7ccdacb662a89040ab495fcf21cbeca219f2f683d432",
+      "onnx_bytes": 764148,
+      "mlp_bin_file": "biped.mlp.bin",
+      "mlp_bin_sha256": "9e37a7fc90e17ffe678ec03012f78afccdbf9e074a3e053d9f1aef283240328d",
+      "mlp_bin_bytes": 383988,
+      "fp16_max_abs_err": 0.002147,
+      "preview_image": null,
+      "metrics": {
+        "passed": true,
+        "biped_pitch_deg": 74.42,
+        "biped_base_height_m": 0.584,
+        "front_foot_z_m": 0.741,
+        "front_feet_contact": 0.0
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-handstand-v1",
+      "slot": "handstand",
+      "name": "Front-Leg Handstand Walk",
+      "category": "expressive",
+      "task_id": "Unitree-AS2-Handstand",
+      "policy_mode": "flat-47d",
+      "obs_dim": 47,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.5,
+      "kp": [
+        40.0,
+        50.0,
+        75.0
+      ],
+      "kd": [
+        2.0,
+        2.5,
+        3.5
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-handstand-v1.json",
+      "onnx_sha256": "90eb3a028b3fa1a682c0df276c913f96eba555d517801bea88d3149c412442d1",
+      "onnx_bytes": 764304,
+      "mlp_bin_file": "handstand.mlp.bin",
+      "mlp_bin_sha256": "3ec8f32e6b9e8179ce1da1fd74b00f948755f7432fed1c5790f4e3beccb1a95f",
+      "mlp_bin_bytes": 383980,
+      "fp16_max_abs_err": 0.001679,
+      "preview_image": "previews/handstand_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "falls": 0,
+        "mean_pitch_down_deg": 72.7,
+        "mean_hind_foot_z_m": 0.681,
+        "front_support_frac": 1.0,
+        "walk_displacement_m": 0.571,
+        "turn_yaw_deg": 64.7
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-sit-wave-v1",
+      "slot": "sit_wave",
+      "name": "Sit & Front-Paw Wave",
+      "category": "expressive",
+      "task_id": "Unitree-AS2-Sit-Wave",
+      "policy_mode": "flat-47d",
+      "obs_dim": 47,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.5,
+      "kp": [
+        40.0,
+        50.0,
+        75.0
+      ],
+      "kd": [
+        2.0,
+        2.5,
+        3.5
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "continuous",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-sit-wave-v1.json",
+      "onnx_sha256": "52e18cf5ae1c227fa2e63199d4cca6ed08769d6d19599d0ec9053b4b2ede5caa",
+      "onnx_bytes": 764301,
+      "mlp_bin_file": "sit_wave.mlp.bin",
+      "mlp_bin_sha256": "f6550de60c719685035bee5b96c0a26d894cbd1e40d4170ef147f172a1146c65",
+      "mlp_bin_bytes": 383976,
+      "fp16_max_abs_err": 0.001662,
+      "preview_image": "previews/sit_wave_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "falls": 0,
+        "mean_pitch_up_deg": 39.59,
+        "mean_fr_foot_z_m": 0.638,
+        "fr_wave_y_p2p_m": 0.152,
+        "rear_planted_frac": 1.0
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-backflip-v1",
+      "slot": "backflip",
+      "name": "360\u00b0 Standing Backflip",
+      "category": "acrobatics",
+      "task_id": "Unitree-AS2-Backflip",
+      "policy_mode": "flat-47d",
+      "obs_dim": 47,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.5,
+      "kp": [
+        40.0,
+        50.0,
+        75.0
+      ],
+      "kd": [
+        2.0,
+        2.5,
+        3.5
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "oneshot_semicircle",
+      "phase_period": 2.4,
+      "manifest": "manifests/as2-backflip-v1.json",
+      "onnx_sha256": "e4c877e52ecefca9ffea6a7381839e0cd4b84959bca994d6f811906f5c139e50",
+      "onnx_bytes": 764309,
+      "mlp_bin_file": "backflip.mlp.bin",
+      "mlp_bin_sha256": "0fec698060488d523c29c1a3289bf8326b13ac35735ac80fb1ff8c4b0bd81b64",
+      "mlp_bin_bytes": 383984,
+      "fp16_max_abs_err": 0.003271,
+      "preview_image": "previews/backflip_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "success_rate": 1.0,
+        "trials_passed": "5/5",
+        "mean_rotation_deg": 376.0,
+        "mean_peak_height_m": 0.773,
+        "mean_settle_upright_cos": 0.959,
+        "crashes": 0
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-front-flip-v1",
+      "slot": "front_flip",
+      "name": "360\u00b0 Standing Front Flip",
+      "category": "acrobatics",
+      "task_id": "Unitree-AS2-Front-Flip",
+      "policy_mode": "flat-47d",
+      "obs_dim": 47,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.5,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "oneshot_semicircle",
+      "phase_period": 2.4,
+      "manifest": "manifests/as2-front-flip-v1.json",
+      "onnx_sha256": "74efba641a2f42a7629f0ef8ffeadedf5748e6df6efbf78b2d90ce1dc1c52d69",
+      "onnx_bytes": 764309,
+      "mlp_bin_file": "front_flip.mlp.bin",
+      "mlp_bin_sha256": "13c3c49c7c8f5da0132297cc4430e326eb544eeab66e4e502191291abc5d1975",
+      "mlp_bin_bytes": 383984,
+      "fp16_max_abs_err": 0.002724,
+      "preview_image": "previews/as2_front_flip_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "success_rate": 1.0,
+        "trials_passed": "5/5",
+        "mean_rotation_deg": 363.9,
+        "mean_peak_height_m": 1.018,
+        "mean_settle_gz": -1.0,
+        "crashes": 0
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-gap-jump-v1",
+      "slot": "gap_jump",
+      "name": "Dynamic Gap / Trench Jump",
+      "category": "acrobatics",
+      "task_id": "Unitree-AS2-Gap-Jump",
+      "policy_mode": "rough-234d",
+      "obs_dim": 234,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.45,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-gap-jump-v1.json",
+      "onnx_sha256": "649dc10e09194eee51fc3b47d102606b1953e679b8319935e9c2fb58e3f0470b",
+      "onnx_bytes": 1148820,
+      "mlp_bin_file": "gap_jump.mlp.bin",
+      "mlp_bin_sha256": "8c18dfa0a710756826bc2ac4036b3df64dc3147195f37b83d3424028894d7f93",
+      "mlp_bin_bytes": 576984,
+      "fp16_max_abs_err": 0.001902,
+      "preview_image": "previews/as2_gap_jump_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "success_rate": 1.0,
+        "cases_passed": "5/5",
+        "gap_widths_m": [
+          0.5,
+          0.6,
+          0.7,
+          0.8
+        ],
+        "pit_depth_m": 0.75
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-trunk-jump-v3",
+      "slot": "trunk_jump",
+      "name": "74 cm Vehicle Trunk Jump-In",
+      "category": "utility",
+      "task_id": "Unitree-AS2-Trunk-Jump-Courtyard",
+      "policy_mode": "rough-234d",
+      "obs_dim": 234,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.5,
+      "kp": [
+        40.0,
+        50.0,
+        75.0
+      ],
+      "kd": [
+        2.0,
+        2.5,
+        3.5
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-trunk-jump-v3.json",
+      "onnx_sha256": "5028f6d02a81c619fe7f40be08451003a057d8bd72a75e6cfe3ffdd7c26b7b5d",
+      "onnx_bytes": 1148819,
+      "mlp_bin_file": "trunk_jump.mlp.bin",
+      "mlp_bin_sha256": "81ad2e87d81741a5860439af97d11cd7fdffebf28815734ae5c4fd8430564bbf",
+      "mlp_bin_bytes": 576972,
+      "fp16_max_abs_err": 0.001458,
+      "preview_image": "previews/full_lifecycle_contact.png",
+      "metrics": {
+        "passed": true,
+        "sill_height_m": 0.74,
+        "feet_on_trunk": 4,
+        "upright_cos": 0.997,
+        "overhead_hits": 0,
+        "t_done_s": 2.34
+      },
+      "release_tag": "v0.1.0"
+    },
+    {
+      "id": "as2-trunk-exit-v1",
+      "slot": "trunk_exit",
+      "name": "74 cm Vehicle Trunk Jump-Out",
+      "category": "utility",
+      "task_id": "Unitree-AS2-Trunk-Exit",
+      "policy_mode": "rough-234d",
+      "obs_dim": 234,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.5,
+      "kp": [
+        40.0,
+        50.0,
+        75.0
+      ],
+      "kd": [
+        2.0,
+        2.5,
+        3.5
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-trunk-exit-v1.json",
+      "onnx_sha256": "5703adbdf9dc0c9524d1b1ef6a772032e3e27090bb760e0b6e6dc6f916709bf8",
+      "onnx_bytes": 1148819,
+      "mlp_bin_file": "trunk_exit.mlp.bin",
+      "mlp_bin_sha256": "cf2905ac32ce08298260bb7133657e896bfc149dad0aed96e5db563dcc4190c3",
+      "mlp_bin_bytes": 576972,
+      "fp16_max_abs_err": 0.001418,
+      "preview_image": "previews/full_lifecycle_contact.png",
+      "metrics": {
+        "passed": true,
+        "sill_height_m": 0.74,
+        "feet_on_ground": 4,
+        "upright_cos": 0.999,
+        "overhead_hits": 0,
+        "t_done_s": 11.32
+      },
+      "release_tag": "v0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Large model weights live in GitHub / Forgejo Release assets, not git history
+*.onnx
+*.mlp.bin
+*.pt
+*.pth
+*.tar.zst
+__pycache__/
+*.pyc
+.DS_Store

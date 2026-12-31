@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "policy_id": "as2-base-height-v1",
+  "slot": "base_height",
+  "name": "Variable Base Height Walk",
+  "category": "posture",
+  "task_id": "Unitree-AS2-Base-Height",
+  "license": "Apache-2.0",
+  "robot": "unitree_as2",
+  "release_tag": "v0.1.0",
+  "created_utc": "2026-12-31T06:58:57Z",
+  "onnx_file": "policy.onnx",
+  "onnx_sha256": "1864ca801273971d89df6fe0cac7c205f9613838ed7a5e211ed33928c7faceff",
+  "onnx_bytes": 766420,
+  "mlp_bin_file": "base_height.mlp.bin",
+  "mlp_bin_sha256": "8cfadf8440ae495d5fb9abd318e6f0867df59602ada0850d4b8468bc0f249dbe",
+  "mlp_bin_bytes": 385028,
+  "fp16_max_abs_err": 0.003507,
+  "policy_mode": "height-48d",
+  "obs_dim": 48,
+  "act_dim": 12,
+  "control_hz": 50,
+  "sim_dt_s": 0.005,
+  "decimation": 4,
+  "phase_mode": "command_gated",
+  "phase_period": 0.6,
+  "joint_order_policy": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "joint_order_sdk": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint"
+  ],
+  "policy_to_sdk_map": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    6,
+    7,
+    8
+  ],
+  "sdk_to_policy_map": [
+    3,
+    4,
+    5,
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    6,
+    7,
+    8
+  ],
+  "default_joint_pos_policy": [
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8
+  ],
+  "action_scale": 0.35,
+  "kp_policy": [
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0,
+    40.0,
+    40.0,
+    60.0
+  ],
+  "kd_policy": [
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0,
+    2.0,
+    2.0,
+    3.0
+  ],
+  "effort_limit_nm_policy": [
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0,
+    60.0,
+    60.0,
+    90.0
+  ],
+  "kp_hip_thigh_calf": [
+    40.0,
+    40.0,
+    60.0
+  ],
+  "kd_hip_thigh_calf": [
+    2.0,
+    2.0,
+    3.0
+  ],
+  "effort_limit_hip_thigh_calf_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "hardware_effort_limit_hip_thigh_calf_nm": [
+    60.0,
+    60.0,
+    90.0
+  ],
+  "onnx_metadata": {
+    "run_path": "local",
+    "joint_names": "FL_hip_joint,FL_thigh_joint,FL_calf_joint,FR_hip_joint,FR_thigh_joint,FR_calf_joint,RL_hip_joint,RL_thigh_joint,RL_calf_joint,RR_hip_joint,RR_thigh_joint,RR_calf_joint",
+    "joint_stiffness": "40.000,40.000,60.000,40.000,40.000,60.000,40.000,40.000,60.000,40.000,40.000,60.000",
+    "joint_damping": "2.000,2.000,3.000,2.000,2.000,3.000,2.000,2.000,3.000,2.000,2.000,3.000",
+    "default_joint_pos": "-0.100,0.900,-1.800,0.100,0.900,-1.800,-0.100,0.900,-1.800,0.100,0.900,-1.800",
+    "command_names": "twist,base_height",
+    "observation_names": "base_ang_vel,projected_gravity,command,phase,joint_pos,joint_vel,actions,target_base_height",
+    "observation_terms_scale": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_flatten_history_dim": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_history_length": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_terms_clip": "-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf,-inf;inf",
+    "action_scale": "0.35",
+    "joint_effort_limit": "60.000,60.000,90.000,60.000,60.000,90.000,60.000,60.000,90.000,60.000,60.000,90.000",
+    "phase_mode": "command_gated",
+    "phase_period": "0.6"
+  },
+  "extra_obs_contract": {
+    "task_id": "Unitree-AS2-Base-Height",
+    "obs_dim": 48,
+    "base_obs_dim": 47,
+    "velocity_command_bounds": {
+      "vx_mps": [
+        -0.8,
+        1.2
+      ],
+      "vy_mps": [
+        -0.4,
+        0.4
+      ],
+      "vyaw_radps": [
+        -1.5,
+        1.5
+      ]
+    },
+    "extra_inputs": [
+      {
+        "index": 47,
+        "name": "target_base_height_m",
+        "unit": "m",
+        "scale": 1.0,
+        "min": 0.18,
+        "max": 0.38,
+        "default": 0.33
+      }
+    ]
+  },
+  "training_summary": {
+    "policy_id": "as2-base-height-v1",
+    "task_id": "Unitree-AS2-Base-Height",
+    "iter": 1000,
+    "num_envs": 2048,
+    "seed": 42,
+    "steps_per_sec": 33075,
+    "elapsed_s": 1486.1,
+    "onnx_bytes": 766420,
+    "final_metrics": {
+      "Metrics/base_height_err_abs": 0.006871285382658243,
+      "Metrics/base_height_z_mean": 0.27477210760116577,
+      "Metrics/slip_velocity_mean": 0.6047621369361877,
+      "Metrics/landing_force_mean": 128.20944213867188,
+      "Episode_Reward/track_base_height": 6.547499656677246,
+      "Episode_Reward/base_height_err_l2": -0.0024542761966586113,
+      "Episode_Reward/track_linear_velocity": 2.8392019271850586,
+      "Episode_Reward/track_angular_velocity": 1.5472111701965332,
+      "Episode_Reward/body_orientation_l2": -0.014588210731744766,
+      "Episode_Reward/foot_gait": 0.35023263096809387,
+      "Episode_Reward/adaptive_foot_clearance": -0.059354644268751144,
+      "Episode_Reward/foot_slip": -0.49399152398109436,
+      "Episode_Reward/hip_centering_l2": -0.029842859134078026,
+      "Episode_Reward/nonfoot_contact": -0.0010714286472648382,
+      "Episode_Reward/body_ang_vel": -0.035509198904037476,
+      "Episode_Reward/soft_landing": -0.04064704105257988,
+      "Episode_Reward/joint_acc_l2": -0.05076039582490921,
+      "Episode_Reward/joint_pos_limits": -0.0013378483708947897,
+      "Episode_Reward/action_rate_l2": -0.2599150836467743,
+      "Episode_Reward/is_terminated": 0.0,
+      "Episode_Metrics/mean_action_acc": 1.3019657135009766,
+      "Metrics/twist/error_vel_xy": 0.3573341965675354,
+      "Metrics/twist/error_vel_yaw": 0.3958781063556671,
+      "Metrics/base_height/height_err_abs": 0.003462117165327072,
+      "Episode_Termination/time_out": 4.0,
+      "Episode_Termination/fell_over": 0.0,
+      "Episode_Termination/illegal_contact": 0.0
+    },
+    "gpu": "Tesla T4",
+    "completed_utc": "2026-12-31T06:43:17Z"
+  },
+  "rollout_verification": {
+    "policy": "as2-base-height-v1",
+    "obs_dim": 48,
+    "act_dim": 12,
+    "fp16_max_abs_err": 0.005114,
+    "passed": true,
+    "total_falls": 0,
+    "total_nan_inf": 0,
+    "mean_height_err_m": 0.0026,
+    "as2_lidar_top_offset_m": 0.13,
+    "as2_torso_top_offset_m": 0.076,
+    "trials": [
+      {
+        "trial": "crouch_020_under_beam",
+        "target_h_m": 0.2,
+        "cmd_vel": [
+          0.65,
+          0.0,
+          0.0
+        ],
+        "mean_z_m": 0.1997,
+        "mean_abs_err_m": 0.0015,
+        "max_steady_z_m": 0.205,
+        "dx_m": 2.945,
+        "beam_z_solid_m": 0.355,
+        "beam_hits": 0,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "crouch_018_walk",
+        "target_h_m": 0.18,
+        "cmd_vel": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "mean_z_m": 0.1794,
+        "mean_abs_err_m": 0.0017,
+        "dx_m": 1.736,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "nominal_033_walk",
+        "target_h_m": 0.33,
+        "cmd_vel": [
+          0.85,
+          0.0,
+          0.0
+        ],
+        "mean_z_m": 0.3335,
+        "mean_abs_err_m": 0.0038,
+        "dx_m": 3.111,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "tall_038_walk",
+        "target_h_m": 0.38,
+        "cmd_vel": [
+          0.65,
+          0.0,
+          0.0
+        ],
+        "mean_z_m": 0.384,
+        "mean_abs_err_m": 0.0041,
+        "dx_m": 2.306,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "strafe_yaw_028",
+        "target_h_m": 0.28,
+        "cmd_vel": [
+          -0.45,
+          0.3,
+          0.8
+        ],
+        "mean_z_m": 0.2817,
+        "mean_abs_err_m": 0.0022,
+        "dx_m": -0.409,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      },
+      {
+        "trial": "dynamic_height_sweep",
+        "target_h_m": [
+          0.33,
+          0.2,
+          0.38,
+          0.24
+        ],
+        "cmd_vel": [
+          0.55,
+          0.15,
+          0.25
+        ],
+        "mean_abs_err_m": 0.0022,
+        "falls": 0,
+        "nan_inf": 0,
+        "passed": true
+      }
+    ],
+    "preview_image": "previews/as2_base_height_v1_contact.png"
+  }
+}
