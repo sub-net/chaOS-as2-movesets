@@ -4,6 +4,8 @@ Open **Apache-2.0** Unitree AS2 reinforcement-learning moveset library for **cha
 
 **Interactive browser playground (all 16 policies live in MuJoCo WASM):** [https://otb6.at/lab/](https://otb6.at/lab/)
 
+**Catalog & community portal:** [https://chaos.exil.es/robotics](https://chaos.exil.es/robotics)
+
 ---
 
 ## Moveset Catalog (`v0.1.0` — 16 Verified Policies)
