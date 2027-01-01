@@ -1,5 +1,7 @@
 """Unitree AS2 velocity environment configurations."""
 
+from dataclasses import replace
+
 from mjlab.actuator import BuiltinPositionActuatorCfg
 from mjlab.envs import ManagerBasedRlEnvCfg
 from mjlab.envs import mdp as envs_mdp
@@ -2090,5 +2092,151 @@ def unitree_as2_climb_v2_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   cfg.rewards["joint_acc_l2"].weight = -1.5e-7
   cfg.rewards["soft_landing"].weight = -1.5e-4
   cfg.rewards["is_terminated"].weight = -10.0
+
+  return cfg
+
+
+def unitree_as2_rough_v3_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+  """Create Unitree AS2 Rough V3 high-speed sprint + zero-fall emergency braking config (234D).
+
+  Preserves the exact 234D ``ElevatedGridPatternCfg(z_offset=1.25)`` observation contract,
+  ``command_gated`` 0.6 s phase, verified AS2 gains (kp=40/40/60, kd=2/2/3), [60, 60, 90] N·m
+  torque limits, ``action_scale=0.35``, and full 20.7 kg / friction / damping sim-to-sim DR.
+  Trains high-speed rough locomotion (vx up to 3.8 m/s) with rapid sprint-to-stop transitions
+  (``rel_standing_envs=0.25``, ``resampling=(1.8, 4.0)``) and ``rough_v3_braking_calm`` so
+  instant throttle cuts from 3.2+ m/s to 0.0 m/s decelerate upright with zero flips.
+  """
+  cfg = unitree_as2_rough_env_cfg(play=play)
+  _apply_as2_verified_hardware_and_dr(cfg, action_scale=0.35)
+
+  for sensor in cfg.scene.sensors or ():
+    if sensor.name == "terrain_scan":
+      assert isinstance(sensor, RayCastSensorCfg)
+      sensor.frame.name = "base_link"
+      sensor.pattern = mdp.ElevatedGridPatternCfg(
+        size=(1.6, 1.0),
+        resolution=0.1,
+        z_offset=1.25,
+      )
+      sensor.include_geom_groups = (0,)
+
+  assert cfg.scene.terrain is not None
+  assert cfg.scene.terrain.terrain_generator is not None
+  cfg.scene.terrain.terrain_generator = replace(
+    cfg.scene.terrain.terrain_generator,
+    num_rows=6,
+    num_cols=10,
+    border_width=8.0,
+  )
+  cfg.scene.terrain.max_init_terrain_level = 2 if not play else 0
+  cfg.sim.njmax = 600
+  cfg.sim.mujoco.ccd_iterations = 200
+  cfg.sim.contact_sensor_maxmatch = 200
+  cfg.episode_length_s = 16.0 if not play else int(1e9)
+
+  twist_cmd = cfg.commands["twist"]
+  assert isinstance(twist_cmd, UniformVelocityCommandCfg)
+  twist_cmd.heading_command = False
+  twist_cmd.ranges.heading = None
+  twist_cmd.rel_standing_envs = 0.20
+  twist_cmd.rel_forward_envs = 0.35
+  twist_cmd.resampling_time_range = (2.5, 5.0)
+  twist_cmd.ranges.lin_vel_x = (-1.5, 3.8)
+  twist_cmd.ranges.lin_vel_y = (-1.0, 1.0)
+  twist_cmd.ranges.ang_vel_z = (-2.0, 2.0)
+
+  if not play:
+    cfg.curriculum["terrain_levels"] = CurriculumTermCfg(
+      func=mdp.rough_v3_terrain_levels,
+      params={},
+    )
+    cfg.curriculum["command_vel"].params["velocity_stages"] = [
+      {
+        "step": 0,
+        "lin_vel_x": (-1.0, 2.0),
+        "lin_vel_y": (-0.7, 0.7),
+        "ang_vel_z": (-1.4, 1.4),
+      },
+      {
+        "step": 200 * 24,
+        "lin_vel_x": (-1.3, 3.0),
+        "lin_vel_y": (-0.9, 0.9),
+        "ang_vel_z": (-1.8, 1.8),
+      },
+      {
+        "step": 450 * 24,
+        "lin_vel_x": (-1.5, 3.8),
+        "lin_vel_y": (-1.0, 1.0),
+        "ang_vel_z": (-2.0, 2.0),
+      },
+    ]
+
+  cfg.events["reset_robot_joints"].params["position_range"] = (-0.08, 0.08)
+  if not play and "push_robot" in cfg.events:
+    cfg.events["push_robot"].interval_range_s = (6.0, 9.0)
+    cfg.events["push_robot"].params["velocity_range"] = {
+      "x": (-0.75, 0.75),
+      "y": (-0.75, 0.75),
+      "z": (-0.30, 0.30),
+      "roll": (-0.50, 0.50),
+      "pitch": (-0.50, 0.50),
+      "yaw": (-0.75, 0.75),
+    }
+
+  cfg.rewards["track_linear_velocity"] = RewardTermCfg(
+    func=mdp.track_linear_velocity_rough_v3,
+    weight=8.5,
+    params={"command_name": "twist", "std_tight": 0.50, "std_wide": 1.60},
+  )
+  cfg.rewards["track_angular_velocity"].weight = 2.5
+  cfg.rewards["track_angular_velocity"].params["std"] = 0.60
+  cfg.rewards["braking_calm"] = RewardTermCfg(
+    func=mdp.rough_v3_braking_calm,
+    weight=2.8,
+    params={"command_name": "twist", "command_threshold": 0.10},
+  )
+  cfg.rewards["body_orientation_l2"] = RewardTermCfg(
+    func=mdp.rough_v3_orientation_l2,
+    weight=-2.0,
+    params={
+      "command_name": "twist",
+      "command_threshold": 0.10,
+      "brake_pitch_mult": 3.0,
+    },
+  )
+  cfg.rewards["pose"].weight = 0.35
+  cfg.rewards["pose"].params["walking_threshold"] = 0.1
+  cfg.rewards["pose"].params["running_threshold"] = 1.0
+  cfg.rewards["pose"].params["std_standing"] = {
+    r".*(FR|FL|RR|RL)_hip_joint.*": 0.06,
+    r".*(FR|FL|RR|RL)_thigh_joint.*": 0.12,
+    r".*(FR|FL|RR|RL)_calf_joint.*": 0.18,
+  }
+  cfg.rewards["pose"].params["std_walking"] = {
+    r".*(FR|FL|RR|RL)_hip_joint.*": 0.18,
+    r".*(FR|FL|RR|RL)_thigh_joint.*": 0.40,
+    r".*(FR|FL|RR|RL)_calf_joint.*": 0.55,
+  }
+  cfg.rewards["pose"].params["std_running"] = {
+    r".*(FR|FL|RR|RL)_hip_joint.*": 0.35,
+    r".*(FR|FL|RR|RL)_thigh_joint.*": 0.85,
+    r".*(FR|FL|RR|RL)_calf_joint.*": 1.05,
+  }
+
+  # Remove rigid 0.6 s trot clock and fixed clearance so AS2 gallops cleanly at 3.0-3.8 m/s.
+  cfg.rewards.pop("foot_gait", None)
+  cfg.rewards.pop("foot_clearance", None)
+  cfg.rewards.pop("stand_still", None)
+  cfg.rewards["foot_slip"].weight = -0.10
+  cfg.rewards["action_rate_l2"].weight = -0.015
+  cfg.rewards["soft_landing"].weight = -1e-4
+  cfg.rewards["angular_momentum"].weight = -0.02
+  cfg.rewards["torque_headroom"] = RewardTermCfg(
+    func=mdp.climb_v2_torque_headroom,
+    weight=-0.5,
+    params={"margin": 0.88},
+  )
+  cfg.rewards["is_terminated"].weight = -25.0
+  cfg.terminations["illegal_contact"].params["force_threshold"] = 30.0
 
   return cfg

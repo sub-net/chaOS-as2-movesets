@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Trunk-Jump-Courtyard",
   "license": "Apache-2.0",
   "robot": "unitree_as2",
-  "release_tag": "v0.2.0",
+  "release_tag": "v0.3.0",
   "created_utc": "2026-12-30T12:37:12Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "5028f6d02a81c619fe7f40be08451003a057d8bd72a75e6cfe3ffdd7c26b7b5d",

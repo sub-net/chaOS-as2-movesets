@@ -8,19 +8,24 @@ Open **Apache-2.0** Unitree AS2 reinforcement-learning moveset library for **cha
 
 ---
 
-## Moveset Catalog (`v0.2.0` — 16 Verified Policies)
+## Moveset Catalog (`v0.3.0` — 18 Verified Policies)
 
-The `climb` slot now uses [as2-climb-v2](manifests/as2-climb-v2.json). It passed all eight MuJoCo arenas with zero falls and zero non-finite outputs. It climbed steps up to `30 cm`, descended `20 cm` steps, traversed a `22°` ramp in both directions, and drifted `0.214 m` during the mid-stair hold.
+The `rough` slot now uses [as2-rough-v3](manifests/as2-rough-v3.json). It passed all ten MuJoCo scenarios with zero falls. A `3.35 m/s` sprint-to-stop drifted `0.043 m`. The `climb` slot still uses [as2-climb-v2](manifests/as2-climb-v2.json).
 
-The default five-stage auto-swap gauntlet passed with 13 policy switches and zero unplanned falls. Recovery from the injected flip settled at `23.88 s`. The other 15 policies retain their previous weights.
+Two new slots ship in this release. [as2-beam-balance-v1](manifests/as2-beam-balance-v1.json) stayed on the beam in all six scenarios. Those six runs had zero falls. Five of the six scenarios passed the full gate. The `24 cm` stop-hold drifted `0.002 m`. Mean peak torque fraction was `0.676`.
 
-All 16 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 quadruped (`20.7 kg` real `as2.xml`, `[60, 60, 90] N·m` hip/thigh/calf hardware effort limits, `50 Hz` control loop at `sim_dt = 0.005 s`, `decimation = 4`). Machine-readable metadata lives in [catalog.json](catalog.json) and per-policy contracts in [manifests/](manifests/).
+[as2-trunk-reverse-v1](manifests/as2-trunk-reverse-v1.json) passed four core reverse exits. Those exits were tail-first from a Kia e-Niro `74 cm` trunk. The four exits had zero falls and zero roof hits.
+
+The nine-swap auto-swap gauntlet passed with zero unplanned falls. It used `as2-rough-v3` and `as2-climb-v2`. Recovery FP16 packing now uses column-normalized weights. The measured max absolute error fell from `0.005025` to `0.003547`.
+
+All 18 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 quadruped (`20.7 kg` real `as2.xml`, `[60, 60, 90] N·m` hip/thigh/calf hardware effort limits, `50 Hz` control loop at `sim_dt = 0.005 s`, `decimation = 4`). Machine-readable metadata lives in [catalog.json](catalog.json) and per-policy contracts in [manifests/](manifests/).
 
 | Policy ID | Category | Obs → Act | `kp` (H/T/C) | `kd` (H/T/C) | Scale | Effort Limit (N·m) | Real MuJoCo Verification |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `as2-flat-v1` | locomotion | `47 → 12` | `40/40/60` | `2/2/3` | `0.25` | `50/50/75`* | `0` falls, `15.28 m` patrol (`5.78°` RMS tilt), `-172°` 180° turn (`0 N` wall force) |
-| `as2-rough-v2` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.25` | `50/50/75`* | `0` falls, terrain level `3.25`, `vx ∈ [-1.2, 3.0] m/s`, `375.5` ep len |
+| `as2-rough-v3` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `10/10` scenarios, `0` falls, `3.35 m/s` stop drift `0.043 m`, nine-swap gauntlet passed |
 | `as2-climb-v2` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `8/8` arenas, `0.214 m` hold drift, five-stage gauntlet passed |
+| `as2-beam-balance-v1` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `5/6` gates, `6/6` on-beam, `0` falls, `0.002 m` stop-hold drift, `mean_tau = 0.676` |
 | `as2-recovery-v1` | recovery | `47 → 12` | `40/40/60` | `2/2/3` | `0.50` | `60/60/90` | `12/12` poses (`100%`) flat & `12°` slope, `0.62 s` mean recovery, `gz = -0.993` |
 | `as2-base-height-v1` | posture | `48 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `0` falls, `2.6 mm` mean error across `[0.18, 0.38] m`, `0` overhead beam hits |
 | `as2-euler-pose-v1` | posture | `50 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `0` falls, `0.004 rad` mean 3-axis error (`4.0/4` feet planted) |
@@ -34,8 +39,9 @@ All 16 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 
 | `as2-gap-jump-v1` | acrobatics | `234 → 12` | `40/40/60` | `2/2/3` | `0.45` | `60/60/90` | `5/5` (`100%`) over `0.50–0.80 m` open trenches (`0.75 m` pit depth) |
 | `as2-trunk-jump-v3` | utility | `234 → 12` | `40/50/75` | `2/2.5/3.5` | `0.50` | `60/60/90` | `0.74 m` sill vault on sloped approach, `4/4` feet landed in `2.34 s`, `0` roof hits |
 | `as2-trunk-exit-v1` | utility | `234 → 12` | `40/50/75` | `2/2.5/3.5` | `0.50` | `60/60/90` | `0.74 m` trunk drop-out, `4/4` feet on sloped ground, `upright_cos = 0.999`, `0` hits |
+| `as2-trunk-reverse-v1` | utility | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `4/4` core tail-first `0.74 m` reverse exits, `0` falls, `0` roof hits |
 
-*\*Early baseline policies (`as2-flat-v1`, `as2-rough-v2`, `as2-biped-v1`) were trained under a conservative `[50, 50, 75] N·m` cap and execute safely within the AS2 `[60, 60, 90] N·m` hardware actuator limits (`as2.xml`).*
+*\*Early baseline policies (`as2-flat-v1`, `as2-biped-v1`) were trained under a conservative `[50, 50, 75] N·m` cap and execute safely within the AS2 `[60, 60, 90] N·m` hardware actuator limits (`as2.xml`).*
 
 ---
 
@@ -44,6 +50,14 @@ All 16 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 
 | Recovery (`12/12`, `0.62 s`) | Stairs & Ramps (`8/8`, `30 cm` / `22°`) |
 | :---: | :---: |
 | ![All-Pose Recovery](previews/as2_recovery_v1_contact.png) | ![Stair and ramp ascents, descents and mid-stair hold](previews/as2_climb_v2_contact.png) |
+
+| Rough V3 (`10/10`, `0` falls) | Nine-swap auto-swap gauntlet |
+| :---: | :---: |
+| ![Rough V3 sprint, brake, and recovery](previews/as2_rough_v3_contact.png) | ![Nine-swap auto-swap gauntlet](previews/autoswap_gauntlet_contact.png) |
+
+| Beam Balance (`6/6` on-beam) | Trunk Reverse (`4/4` core exits) |
+| :---: | :---: |
+| ![Narrow raised beam balance](previews/as2_beam_balance_v1_contact.png) | ![Tail-first trunk reverse exit](previews/as2_trunk_reverse_v1_contact.png) |
 
 | Front Flip (`5/5`, `364°`) | Gap / Trench Jump (`5/5`, `0.50–0.80 m`) |
 | :---: | :---: |
@@ -65,28 +79,28 @@ All 16 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 
 
 ---
 
-## Download `v0.2.0` Weights
+## Download `v0.3.0` Weights
 
-Download the FP32 ONNX and FP16 WASM weights from the [Forgejo v0.2.0 release](https://git.exil.es/chaos/chaOS-as2-movesets/releases/tag/v0.2.0).
+Download the FP32 ONNX and FP16 WASM weights from the [Forgejo v0.3.0 release](https://git.exil.es/chaos/chaOS-as2-movesets/releases/tag/v0.3.0).
 
 ### Release Bundles
 
-1. **`chaOS-as2-movesets-v0.2.0-onnx.tar.zst`** — All 16 full-precision FP32 `policy.onnx` networks, scrubbed `manifest.json` files, and `SHA256SUMS.txt`.
-2. **`chaOS-as2-movesets-v0.2.0-wasm-mlp.tar.zst`** — All 16 compact `AS2M` FP16 quantized `*.mlp.bin` networks (`max |err| ≤ 0.0051` vs FP32 ONNX) for browser WASM / embedded inference, plus `catalog.json` and `SHA256SUMS.txt`.
+1. **`chaOS-as2-movesets-v0.3.0-onnx.tar.zst`** — All 18 full-precision FP32 `policy.onnx` networks, scrubbed `manifest.json` files, and `SHA256SUMS.txt`.
+2. **`chaOS-as2-movesets-v0.3.0-wasm-mlp.tar.zst`** — All 18 compact `AS2M` FP16 `*.mlp.bin` networks for browser WASM inference. Max absolute error is `≤ 0.0036` vs FP32 ONNX. The archive also holds `catalog.json` and `SHA256SUMS.txt`.
 
 ```bash
 # Download and verify both bundles
-BASE="https://git.exil.es/chaos/chaOS-as2-movesets/releases/download/v0.2.0"
+BASE="https://git.exil.es/chaos/chaOS-as2-movesets/releases/download/v0.3.0"
 curl -fLO "$BASE/SHA256SUMS.txt"
-curl -fLO "$BASE/chaOS-as2-movesets-v0.2.0-onnx.tar.zst"
-curl -fLO "$BASE/chaOS-as2-movesets-v0.2.0-wasm-mlp.tar.zst"
+curl -fLO "$BASE/chaOS-as2-movesets-v0.3.0-onnx.tar.zst"
+curl -fLO "$BASE/chaOS-as2-movesets-v0.3.0-wasm-mlp.tar.zst"
 sha256sum -c SHA256SUMS.txt
 
 # Extract
-tar --zstd -xf chaOS-as2-movesets-v0.2.0-onnx.tar.zst
-tar --zstd -xf chaOS-as2-movesets-v0.2.0-wasm-mlp.tar.zst
-(cd chaOS-as2-movesets-v0.2.0-onnx && sha256sum -c SHA256SUMS.txt)
-(cd chaOS-as2-movesets-v0.2.0-wasm-mlp && sha256sum -c SHA256SUMS.txt)
+tar --zstd -xf chaOS-as2-movesets-v0.3.0-onnx.tar.zst
+tar --zstd -xf chaOS-as2-movesets-v0.3.0-wasm-mlp.tar.zst
+(cd chaOS-as2-movesets-v0.3.0-onnx && sha256sum -c SHA256SUMS.txt)
+(cd chaOS-as2-movesets-v0.3.0-wasm-mlp && sha256sum -c SHA256SUMS.txt)
 ```
 
 ---
@@ -112,11 +126,11 @@ tar --zstd -xf chaOS-as2-movesets-v0.2.0-wasm-mlp.tar.zst
 
 ```text
 chaOS-as2-movesets/
-├── catalog.json          # Machine-readable index of all 16 policies + hashes + metrics
+├── catalog.json          # Machine-readable index of all 18 policies + hashes + metrics
 ├── manifests/            # Per-policy JSON contracts (obs/act/gains/ONNX metadata/rollout metrics)
 ├── tasks/                # Scrubbed unitree_rl_mjlab AS2 task configs & MDP reward modules
-│   ├── config/as2/       # env_cfgs.py, rl_cfg.py, lab_posture_cfgs.py, lab_acrobatics_cfgs.py
-│   └── mdp/              # rewards, biped, sports, recovery_climb, lab_posture, lab_acrobatics, trunk_jump
+│   ├── config/as2/       # env_cfgs.py, rl_cfg.py, beam_balance_cfgs.py, trunk_reverse_cfgs.py
+│   └── mdp/              # rewards, biped, sports, recovery_climb, beam_balance, trunk_reverse
 ├── previews/             # Verified MuJoCo rollout contact sheets
 ├── CONTRIBUTING.md       # Community moveset submission & verification specification
 ├── LICENSE               # Apache License 2.0

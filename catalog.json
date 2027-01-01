@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "chaOS-as2-movesets",
-  "release_tag": "v0.2.0",
+  "release_tag": "v0.3.0",
   "license": "Apache-2.0",
   "robot": "unitree_as2",
   "robot_mass_kg": 20.7,
@@ -13,7 +13,7 @@
   "demo_url": "https://chaos.sub-net.at/racing",
   "source_url": "https://git.exil.es/chaos/chaOS-as2-movesets",
   "mirror_url": "https://github.com/sub-net/chaOS-as2-movesets",
-  "policy_count": 16,
+  "policy_count": 18,
   "policies": [
     {
       "id": "as2-flat-v1",
@@ -64,19 +64,19 @@
         "yard_patrol_rms_tilt_deg": 5.78,
         "trunk_turn_180_yaw_deg": -172.0
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
-      "id": "as2-rough-v2",
+      "id": "as2-rough-v3",
       "slot": "rough",
-      "name": "Rough Terrain Locomotion",
+      "name": "Rough Terrain High-Speed Locomotion",
       "category": "locomotion",
-      "task_id": "Unitree-AS2-Rough-Fast",
+      "task_id": "Unitree-AS2-Rough-V3",
       "policy_mode": "rough-234d",
       "obs_dim": 234,
       "act_dim": 12,
       "control_hz": 50,
-      "action_scale": 0.25,
+      "action_scale": 0.35,
       "kp": [
         40.0,
         40.0,
@@ -88,9 +88,9 @@
         3.0
       ],
       "effort_limit_nm": [
-        50.0,
-        50.0,
-        75.0
+        60.0,
+        60.0,
+        90.0
       ],
       "hardware_effort_limit_nm": [
         60.0,
@@ -99,25 +99,24 @@
       ],
       "phase_mode": "command_gated",
       "phase_period": 0.6,
-      "manifest": "manifests/as2-rough-v2.json",
-      "onnx_sha256": "ee0f38d8872249c15833583002d8a3dfb1f73ba547eded60932a0fd2b047c46a",
-      "onnx_bytes": 1148664,
+      "manifest": "manifests/as2-rough-v3.json",
+      "onnx_sha256": "63c193bb0af554a3663619b7033f300b3f3a6cb9983e782634b2c453337971c4",
+      "onnx_bytes": 1148820,
       "mlp_bin_file": "rough.mlp.bin",
-      "mlp_bin_sha256": "011f35e018db5e8157a2968c2b439f9eecee6850c3bb186b441e3b0c64c4db77",
+      "mlp_bin_sha256": "29be4594e2dfe679fdd4a5e0bf4064030886dffa35564e1b856ea31b5725c71c",
       "mlp_bin_bytes": 576980,
-      "fp16_max_abs_err": 0.001821,
-      "preview_image": null,
+      "fp16_max_abs_err": 0.002458,
+      "preview_image": "previews/as2_rough_v3_contact.png",
       "metrics": {
         "passed": true,
+        "success_rate": 1.0,
+        "scenarios_passed": "10/10",
         "falls": 0,
-        "terrain_level": 3.25,
-        "vx_range_mps": [
-          -1.2,
-          3.0
-        ],
-        "mean_ep_len": 375.52
+        "sprint_3_35_stop_drift_m": 0.043,
+        "gauntlet_passed": true,
+        "gauntlet_swaps": 9
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-climb-v2",
@@ -176,7 +175,7 @@
         "gauntlet_stages": 5,
         "gauntlet_recovery_settled_s": 23.88
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-recovery-v1",
@@ -215,9 +214,9 @@
       "onnx_sha256": "e98768907e9ce462a344f760440e4e937fc5fbec0cd55dba70ca1cc3bcd33482",
       "onnx_bytes": 764305,
       "mlp_bin_file": "recovery.mlp.bin",
-      "mlp_bin_sha256": "436fbfd602992c9e1313a855a8c5662abbf2ce30d97299f99964bfed374f14ca",
+      "mlp_bin_sha256": "905d8048932374253e914027e58628aecfe1693f75388db19696216a1df85149",
       "mlp_bin_bytes": 383980,
-      "fp16_max_abs_err": 0.005025,
+      "fp16_max_abs_err": 0.003547,
       "preview_image": "previews/as2_recovery_v1_contact.png",
       "metrics": {
         "passed": true,
@@ -227,7 +226,7 @@
         "mean_settle_gz": -0.9927,
         "max_slope_deg": 12.0
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-base-height-v1",
@@ -280,7 +279,7 @@
         ],
         "beam_hits": 0
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-euler-pose-v1",
@@ -341,7 +340,7 @@
           0.3
         ]
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-side-gait-v1",
@@ -393,7 +392,7 @@
           0.4
         ]
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-lie-down-v1",
@@ -443,7 +442,7 @@
         "upright_cos": 1.0,
         "overhead_hits": 0
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-biped-v1",
@@ -493,7 +492,7 @@
         "front_foot_z_m": 0.741,
         "front_feet_contact": 0.0
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-handstand-v1",
@@ -545,7 +544,7 @@
         "walk_displacement_m": 0.571,
         "turn_yaw_deg": 64.7
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-sit-wave-v1",
@@ -596,7 +595,7 @@
         "fr_wave_y_p2p_m": 0.152,
         "rear_planted_frac": 1.0
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-backflip-v1",
@@ -648,7 +647,7 @@
         "mean_settle_upright_cos": 0.959,
         "crashes": 0
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-front-flip-v1",
@@ -700,7 +699,7 @@
         "mean_settle_gz": -1.0,
         "crashes": 0
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-gap-jump-v1",
@@ -755,7 +754,7 @@
         ],
         "pit_depth_m": 0.75
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-trunk-jump-v3",
@@ -806,7 +805,7 @@
         "overhead_hits": 0,
         "t_done_s": 2.34
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
     },
     {
       "id": "as2-trunk-exit-v1",
@@ -857,7 +856,109 @@
         "overhead_hits": 0,
         "t_done_s": 11.32
       },
-      "release_tag": "v0.2.0"
+      "release_tag": "v0.3.0"
+    },
+    {
+      "id": "as2-beam-balance-v1",
+      "slot": "beam_balance",
+      "name": "Narrow Raised Beam Balance",
+      "category": "locomotion",
+      "task_id": "Unitree-AS2-Beam-Balance-V1",
+      "policy_mode": "rough-234d",
+      "obs_dim": 234,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.35,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-beam-balance-v1.json",
+      "onnx_sha256": "3f0a7779c946be59d03cf9b3b518d197dc097788fe8c1ca94bb2bfd1ef370bc4",
+      "onnx_bytes": 1148820,
+      "mlp_bin_file": "beam_balance.mlp.bin",
+      "mlp_bin_sha256": "d455b110408b4e31346740f02893697354a24adf688fd2aa06d0091b531ee987",
+      "mlp_bin_bytes": 576988,
+      "fp16_max_abs_err": 0.002454,
+      "preview_image": "previews/as2_beam_balance_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "success_rate": 0.8333,
+        "scenarios_passed": "5/6",
+        "on_beam": "6/6",
+        "falls": 0,
+        "stop_hold_drift_m": 0.002,
+        "mean_tau": 0.676
+      },
+      "release_tag": "v0.3.0"
+    },
+    {
+      "id": "as2-trunk-reverse-v1",
+      "slot": "trunk_reverse",
+      "name": "74 cm Vehicle Trunk Reverse Exit",
+      "category": "utility",
+      "task_id": "Unitree-AS2-Trunk-Reverse-V1",
+      "policy_mode": "rough-234d",
+      "obs_dim": 234,
+      "act_dim": 12,
+      "control_hz": 50,
+      "action_scale": 0.35,
+      "kp": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "kd": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "hardware_effort_limit_nm": [
+        60.0,
+        60.0,
+        90.0
+      ],
+      "phase_mode": "command_gated",
+      "phase_period": 0.6,
+      "manifest": "manifests/as2-trunk-reverse-v1.json",
+      "onnx_sha256": "854f6affdcff9d8c47cd52e2ef331add092c2eb125c1563d732d03ded246fbdd",
+      "onnx_bytes": 1148821,
+      "mlp_bin_file": "trunk_reverse.mlp.bin",
+      "mlp_bin_sha256": "f498609aeda6cb76675f7906f3bb1c3c737e8e9c8782bb4719b6b82e8cf71097",
+      "mlp_bin_bytes": 576988,
+      "fp16_max_abs_err": 0.001408,
+      "preview_image": "previews/as2_trunk_reverse_v1_contact.png",
+      "metrics": {
+        "passed": true,
+        "core_exits_passed": "4/4",
+        "falls": 0,
+        "roof_hits": 0,
+        "sill_height_m": 0.74
+      },
+      "release_tag": "v0.3.0"
     }
   ]
 }

@@ -65,6 +65,29 @@ def terrain_levels_vel(
   return torch.mean(terrain.terrain_levels.float())
 
 
+def rough_v3_terrain_levels(
+  env: ManagerBasedRlEnv,
+  env_ids: torch.Tensor,
+  asset_cfg: SceneEntityCfg = _DEFAULT_SCENE_CFG,
+) -> torch.Tensor:
+  """Promote rough-v3 envs that survive rapid sprint/brake episodes; demote only on early fall."""
+  asset: Entity = env.scene[asset_cfg.name]
+  terrain = env.scene.terrain
+  assert terrain is not None
+  distance = torch.norm(
+    asset.data.root_link_pos_w[env_ids, :2] - env.scene.env_origins[env_ids, :2], dim=1
+  )
+  survived = env.episode_length_buf[env_ids] >= int(0.80 * env.max_episode_length)
+  early_term = env.episode_length_buf[env_ids] < int(0.80 * env.max_episode_length)
+  move_up = survived & (distance > 2.5)
+  move_down = early_term & (~move_up)
+  if env.common_step_counter == 0:
+    move_up = torch.zeros_like(move_up)
+    move_down = torch.zeros_like(move_down)
+  terrain.update_env_origins(env_ids, move_up, move_down)
+  return torch.mean(terrain.terrain_levels.float())
+
+
 def commands_vel(
   env: ManagerBasedRlEnv,
   env_ids: torch.Tensor,

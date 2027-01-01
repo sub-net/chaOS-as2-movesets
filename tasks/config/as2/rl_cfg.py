@@ -212,3 +212,19 @@ def unitree_as2_climb_v2_ppo_runner_cfg() -> RslRlOnPolicyRunnerCfg:
   cfg.save_interval = 200
   cfg.max_iterations = 800
   return cfg
+
+
+def unitree_as2_rough_v3_ppo_runner_cfg() -> RslRlOnPolicyRunnerCfg:
+  """Create RL runner configuration for Unitree AS2 Rough V3 sprint + braking task."""
+  cfg = unitree_as2_ppo_runner_cfg()
+  cfg.experiment_name = "as2_rough_v3"
+  cfg.actor.distribution_cfg = {
+    "class_name": "GaussianDistribution",
+    "init_std": 0.45,
+    "std_type": "scalar",
+  }
+  cfg.algorithm.learning_rate = 5.0e-4
+  cfg.algorithm.entropy_coef = 0.002
+  cfg.save_interval = 250
+  cfg.max_iterations = 1000
+  return cfg

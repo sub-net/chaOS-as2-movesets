@@ -12,6 +12,7 @@ from .env_cfgs import (
   unitree_as2_recovery_env_cfg,
   unitree_as2_rough_env_cfg,
   unitree_as2_rough_fast_env_cfg,
+  unitree_as2_rough_v3_env_cfg,
   unitree_as2_sit_wave_env_cfg,
   unitree_as2_trunk_exit_env_cfg,
   unitree_as2_trunk_jump_courtyard_env_cfg,
@@ -27,6 +28,7 @@ from .rl_cfg import (
   unitree_as2_ppo_runner_cfg,
   unitree_as2_recovery_ppo_runner_cfg,
   unitree_as2_rough_fast_ppo_runner_cfg,
+  unitree_as2_rough_v3_ppo_runner_cfg,
   unitree_as2_sit_wave_ppo_runner_cfg,
   unitree_as2_trunk_exit_ppo_runner_cfg,
   unitree_as2_trunk_jump_courtyard_ppo_runner_cfg,
@@ -145,8 +147,22 @@ register_mjlab_task(
   runner_cls=VelocityOnPolicyRunner,
 )
 
+register_mjlab_task(
+  task_id="Unitree-AS2-Rough-V3",
+  env_cfg=unitree_as2_rough_v3_env_cfg(),
+  play_env_cfg=unitree_as2_rough_v3_env_cfg(play=True),
+  rl_cfg=unitree_as2_rough_v3_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
 from .lab_acrobatics_cfgs import register_lab_acrobatics_tasks
 from .lab_posture_cfgs import register_lab_posture_tasks
 
 register_lab_posture_tasks()
 register_lab_acrobatics_tasks()
+from .trunk_reverse_cfgs import register_trunk_reverse_tasks
+
+register_trunk_reverse_tasks()
+from .beam_balance_cfgs import register_beam_balance_tasks
+
+register_beam_balance_tasks()

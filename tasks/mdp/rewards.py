@@ -378,3 +378,98 @@ def stand_still(
       scale = (total_command <= command_threshold).float()
       reward *= scale
   return reward
+
+
+def track_linear_velocity_rough_v3(
+  env: ManagerBasedRlEnv,
+  std_tight: float = 0.50,
+  std_wide: float = 1.60,
+  command_name: str = "twist",
+  asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+) -> torch.Tensor:
+  """High-speed bidirectional XY velocity tracking with anti-stall drive (up to 3.8 m/s)."""
+  asset: Entity = env.scene[asset_cfg.name]
+  command = env.command_manager.get_command(command_name)
+  assert command is not None, f"Command '{command_name}' not found."
+  actual = asset.data.root_link_lin_vel_b
+  xy_error = torch.sum(torch.square(command[:, :2] - actual[:, :2]), dim=1)
+
+  cmd_xy = command[:, :2]
+  cmd_speed = torch.norm(cmd_xy, dim=-1)
+  cmd_dir = cmd_xy / torch.clamp(cmd_speed.unsqueeze(-1), min=1e-6)
+  v_along = actual[:, 0] * cmd_dir[:, 0] + actual[:, 1] * cmd_dir[:, 1]
+  moving = (cmd_speed > 0.20).float()
+  progress_ratio = torch.clamp(v_along / torch.clamp(cmd_speed, min=0.25), -0.5, 1.15)
+  stall_pen = moving * torch.clamp(0.55 - progress_ratio, min=0.0)
+
+  env.extras["log"]["Metrics/base_vx_mean"] = torch.mean(actual[:, 0])
+  env.extras["log"]["Metrics/vel_xy_err_mean"] = torch.mean(
+    torch.sqrt(xy_error + 1e-8)
+  )
+  env.extras["log"]["Metrics/rough_v3_progress_ratio"] = (
+    torch.sum(moving * progress_ratio) / torch.clamp(torch.sum(moving), min=1.0)
+  )
+
+  kernel = 0.55 * torch.exp(-xy_error / (std_tight**2)) + 0.45 * torch.exp(
+    -xy_error / (std_wide**2)
+  )
+  return kernel + 0.50 * moving * progress_ratio - 1.20 * stall_pen
+
+
+def rough_v3_braking_calm(
+  env: ManagerBasedRlEnv,
+  command_name: str = "twist",
+  command_threshold: float = 0.10,
+  asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+) -> torch.Tensor:
+  """Purely positive bounded emergency braking and calm standstill reward.
+
+  Active when ``||cmd_xy|| + |cmd_wz| <= command_threshold``. Gives zero negative shock
+  during the physical 0.4 s deceleration transient while strongly rewarding upright
+  posture throughout braking and rock-steady stillness once velocity drops.
+  """
+  asset: Entity = env.scene[asset_cfg.name]
+  command = env.command_manager.get_command(command_name)
+  assert command is not None
+  total_cmd = torch.norm(command[:, :2], dim=-1) + torch.abs(command[:, 2])
+  standing = (total_cmd <= command_threshold).float()
+
+  v_w = asset.data.root_link_lin_vel_w
+  v_xy_sq = torch.sum(torch.square(v_w[:, :2]), dim=-1)
+  v_sq = torch.sum(torch.square(v_w), dim=-1)
+  w_sq = torch.sum(torch.square(asset.data.root_link_ang_vel_b), dim=-1)
+  dq_sq = torch.mean(torch.square(asset.data.joint_vel), dim=-1)
+  g_xy_sq = torch.sum(torch.square(asset.data.projected_gravity_b[:, :2]), dim=-1)
+
+  calm = torch.exp(-v_sq / 0.25 - w_sq / 0.25 - dq_sq / 1.5)
+  upright = torch.exp(-14.0 * g_xy_sq)
+
+  stand_cnt = torch.clamp(torch.sum(standing), min=1.0)
+  env.extras["log"]["Metrics/rough_v3_braking_v_xy"] = (
+    torch.sum(standing * torch.sqrt(v_xy_sq + 1e-8)) / stand_cnt
+  )
+  env.extras["log"]["Metrics/rough_v3_braking_tilt"] = (
+    torch.sum(standing * torch.sqrt(g_xy_sq + 1e-8)) / stand_cnt
+  )
+  return standing * (0.55 * calm + 0.45 * upright)
+
+
+def rough_v3_orientation_l2(
+  env: ManagerBasedRlEnv,
+  command_name: str = "twist",
+  command_threshold: float = 0.10,
+  brake_pitch_mult: float = 3.0,
+  asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+) -> torch.Tensor:
+  """Flat orientation L2 penalty with extra pitch stiffness during braking/standstill."""
+  asset: Entity = env.scene[asset_cfg.name]
+  g = asset.data.projected_gravity_b
+  command = env.command_manager.get_command(command_name)
+  assert command is not None
+  total_cmd = torch.norm(command[:, :2], dim=-1) + torch.abs(command[:, 2])
+  braking = (total_cmd <= command_threshold).float()
+  pitch_sq = torch.square(g[:, 0])
+  roll_sq = torch.square(g[:, 1])
+  return (1.0 + (brake_pitch_mult - 1.0) * braking) * pitch_sq + (
+    1.0 + 0.5 * braking
+  ) * roll_sq
