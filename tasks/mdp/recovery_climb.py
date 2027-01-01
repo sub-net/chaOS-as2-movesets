@@ -1,4 +1,4 @@
-"""Apache-2.0 self-righting recovery and precision climb MDP terms for Unitree AS2.
+"""MITNC-1.1 self-righting recovery and precision climb MDP terms for Unitree AS2.
 
 Tasks:
   1. ``Unitree-AS2-Recovery`` (47D proprioceptive obs -> 12D action):

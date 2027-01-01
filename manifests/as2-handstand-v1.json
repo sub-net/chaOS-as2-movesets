@@ -5,7 +5,7 @@
   "name": "Front-Leg Handstand Walk",
   "category": "expressive",
   "task_id": "Unitree-AS2-Handstand",
-  "license": "Apache-2.0",
+  "license": "MITNC-1.1",
   "robot": "unitree_as2",
   "release_tag": "v0.3.0",
   "created_utc": "2026-12-30T08:21:17Z",

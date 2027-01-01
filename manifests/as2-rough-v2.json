@@ -5,7 +5,7 @@
   "name": "Rough Terrain Locomotion",
   "category": "locomotion",
   "task_id": "Unitree-AS2-Rough-Fast",
-  "license": "Apache-2.0",
+  "license": "MITNC-1.1",
   "robot": "unitree_as2",
   "release_tag": "v0.2.0",
   "created_utc": "2026-12-29T17:26:43Z",

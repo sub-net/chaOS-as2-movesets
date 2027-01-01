@@ -5,7 +5,7 @@
   "name": "Bidirectional Stairs & Ramps",
   "category": "locomotion",
   "task_id": "Unitree-AS2-Climb-V2",
-  "license": "Apache-2.0",
+  "license": "MITNC-1.1",
   "robot": "unitree_as2",
   "release_tag": "v0.3.0",
   "created_utc": "2026-12-31T21:26:53Z",

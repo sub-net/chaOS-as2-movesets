@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
 """Unitree AS2 narrow raised balance-beam environment + RL runner configs (234D, Round 3)."""
 
 from __future__ import annotations

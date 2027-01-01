@@ -6,8 +6,8 @@ Community contributions of new Unitree AS2 RL movesets, task definitions, and ve
 
 ## 1. Licensing & Provenance Rules
 
-1. **Apache-2.0 only:** All submitted task code, manifests, previews, and policy weights must be clean-room self-trained and contributed under the **Apache License, Version 2.0**.
-2. **No proprietary or incompatible assets:** Do not submit vendor-proprietary binaries, closed firmware extracts, closed checkpoints, or non-Apache-2.0 datasets/weights (e.g., CC BY-SA or NC-restricted models).
+1. **MITNC-1.1:** All submitted task code, manifests, previews, and policy weights must be clean-room self-trained and contributed under the **MIT + No Capture License (MITNC-1.1)** (`LicenseRef-MITNC-1.1`, see [LICENSE](LICENSE)).
+2. **No proprietary or incompatible assets:** Do not submit vendor-proprietary binaries, closed firmware extracts, closed checkpoints, or incompatible datasets/weights (e.g., CC BY-SA or upstream NC-restricted models).
 3. **Attribution:** If your task derives from an open upstream work, document its license and copyright in `NOTICE`.
 
 ---

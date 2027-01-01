@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
 """Unitree AS2 Kia e-Niro tail-first reverse trunk-exit env + RL runner configs (234D, Round 2)."""
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "chaOS-as2-movesets",
   "release_tag": "v0.3.0",
-  "license": "Apache-2.0",
+  "license": "MITNC-1.1",
   "robot": "unitree_as2",
   "robot_mass_kg": 20.7,
   "hardware_effort_limit_nm": [

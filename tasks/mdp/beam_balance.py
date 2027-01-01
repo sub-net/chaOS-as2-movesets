@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
 """Narrow raised balance-beam terrain and MDP terms for Unitree AS2 (234D, Round 3).
 
 Fixes the exact hind-leg bottleneck identified in Round 2 verification (#53):

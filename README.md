@@ -1,6 +1,6 @@
 # chaOS-as2-movesets
 
-Open **Apache-2.0** Unitree AS2 reinforcement-learning moveset library for **chaOS**, MuJoCo, and WebAssembly simulation.
+Source-available **MITNC-1.1** Unitree AS2 reinforcement-learning moveset library for **chaOS**, MuJoCo, and WebAssembly simulation.
 
 **Interactive MuJoCo WASM playground** [https://chaos.sub-net.at/racing](https://chaos.sub-net.at/racing)
 
@@ -133,7 +133,7 @@ chaOS-as2-movesets/
 │   └── mdp/              # rewards, biped, sports, recovery_climb, beam_balance, trunk_reverse
 ├── previews/             # Verified MuJoCo rollout contact sheets
 ├── CONTRIBUTING.md       # Community moveset submission & verification specification
-├── LICENSE               # Apache License 2.0
+├── LICENSE               # MIT + No Capture License (MITNC-1.1)
 └── NOTICE                # Third-party attributions
 ```
 
@@ -148,4 +148,4 @@ The Unitree AS2 actuators deliver up to **`90 N·m`** peak torque on calf joints
 ## Contributing & License
 
 - **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) for the community moveset submission specification, manifest schema, and MuJoCo verification gates. Development happens on [git.exil.es/chaos/chaOS-as2-movesets](https://git.exil.es/chaos/chaOS-as2-movesets) (GitHub is a mirror).
-- **License:** Licensed under the **Apache License, Version 2.0** ([LICENSE](LICENSE)). See [NOTICE](NOTICE) for attributions to `unitree_rl_mjlab` (Apache-2.0), `unitree_mujoco` `as2.xml` (BSD-3-Clause), and MuJoCo (Apache-2.0).
+- **License:** Licensed under the **MIT + No Capture License (MITNC-1.1)** (`LicenseRef-MITNC-1.1`, [LICENSE](LICENSE)). See [NOTICE](NOTICE) for attributions to `unitree_rl_mjlab` (Apache-2.0), `unitree_mujoco` `as2.xml` (BSD-3-Clause), and MuJoCo (Apache-2.0).

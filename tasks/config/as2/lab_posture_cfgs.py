@@ -1,4 +1,4 @@
-"""Apache-2.0 Unitree AS2 Lab posture & side-gait environment and PPO configurations.
+"""MITNC-1.1 Unitree AS2 Lab posture & side-gait environment and PPO configurations.
 
 Defines three hardware-faithful AS2 RL tasks (kp=40/40/60, kd=2.0/2.0/3.0,
 effort_limit=[60, 60, 90] N·m, action_scale=0.35, sim-to-sim DR bridging 17.6 kg

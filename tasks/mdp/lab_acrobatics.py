@@ -1,4 +1,4 @@
-"""Apache-2.0 acrobatic front-flip and recessed-trench gap-jump MDP terms for Unitree AS2.
+"""MITNC-1.1 acrobatic front-flip and recessed-trench gap-jump MDP terms for Unitree AS2.
 
 Tasks:
   1. ``Unitree-AS2-Front-Flip`` (47D proprioceptive obs -> 12D action):

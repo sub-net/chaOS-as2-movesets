@@ -1,4 +1,4 @@
-"""Apache-2.0 sport skill MDP terms for Unitree AS2 (handstand, sit-wave, backflip).
+"""MITNC-1.1 sport skill MDP terms for Unitree AS2 (handstand, sit-wave, backflip).
 
 All three tasks preserve the exact 47D Flat actor observation contract
 (base_ang_vel[3], projected_gravity[3], command[3], phase[2], joint_pos_rel[12],

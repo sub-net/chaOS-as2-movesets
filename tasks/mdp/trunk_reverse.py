@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: LicenseRef-MITNC-1.1
 """Kia e-Niro tail-first reverse trunk-exit & backup-to-sill MDP terms (234D, Round 2).
 
 Fixes both Round 1 failures identified by verification (#45):

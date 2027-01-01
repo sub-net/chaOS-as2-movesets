@@ -1,4 +1,4 @@
-"""Apache-2.0 posture & locomotion MDP terms for Unitree AS2 Lab policies.
+"""MITNC-1.1 posture & locomotion MDP terms for Unitree AS2 Lab policies.
 
 Tasks:
   1. ``Unitree-AS2-Base-Height`` (48D = 47D proprioception + target_base_height_m):
