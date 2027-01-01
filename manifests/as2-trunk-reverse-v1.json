@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Trunk-Reverse-V1",
   "license": "MITNC-1.1",
   "robot": "unitree_as2",
-  "release_tag": "v0.4.0",
+  "release_tag": "v0.5.0",
   "created_utc": "2026-12-31T23:18:56Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "854f6affdcff9d8c47cd52e2ef331add092c2eb125c1563d732d03ded246fbdd",

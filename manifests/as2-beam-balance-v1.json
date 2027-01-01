@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Beam-Balance-V1",
   "license": "MITNC-1.1",
   "robot": "unitree_as2",
-  "release_tag": "v0.4.0",
+  "release_tag": "v0.5.0",
   "created_utc": "2027-01-01T07:34:16Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "6a869ade3c1d61971c6a1fad004183a8c2cf984a73c36095f51119a26aff2d74",

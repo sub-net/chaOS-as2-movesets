@@ -9,7 +9,7 @@ slug: "as2-format-and-contributing"
 
 # AS2M Binary Format and Contributing
 
-This guide documents the `AS2M` binary format, observation contracts, and submission gates in `chaOS-as2-movesets` (`v0.4.0`).
+This guide documents the `AS2M` binary format, observation contracts, and submission gates in `chaOS-as2-movesets` (`v0.5.0`).
 
 ## `AS2M` `.mlp.bin` Layout
 
@@ -20,7 +20,7 @@ Browser WebAssembly playback uses compact `AS2M` files instead of full FP32 ONNX
 3. **JSON metadata (UTF-8):** Layer dimensions, ELU activations, `obs_norm` offsets, `kp` / `kd`, `action_scale`, `effort_limit`, and `phase_mode`.
 4. **Packed binary weights:** `f32` observation normalizer and biases, plus row-major `f16` layer weights.
 
-Parity requirement: converted `.mlp.bin` weights must stay within `fp16_max_abs_err <= 0.01` against FP32 ONNX Runtime. The shipped `v0.4.0` bundle achieves `<= 0.0036` maximum absolute error.
+Parity requirement: converted `.mlp.bin` weights must stay within `fp16_max_abs_err <= 0.01` against FP32 ONNX Runtime. The shipped `v0.5.0` bundle achieves `<= 0.0036` maximum absolute error. The promoted `rough` slot measured `0.000838` on the packer protocol.
 
 ## Joint Order and Control Contract
 
@@ -61,5 +61,5 @@ Use SI/metric units (`m`, `rad`, `s`, `kg`, `N·m`, `m/s`, `Hz`) and ISO 8601 UT
 
 ## Related Pages
 
-- [Unitree AS2 Movesets (v0.4.0)](/robotics/as2-movesets)
+- [Unitree AS2 Movesets (v0.5.0)](/robotics/as2-movesets)
 - [Sector 06 Proving Ground & Racing](/robotics/sector06)

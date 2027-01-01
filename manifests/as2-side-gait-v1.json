@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Side-Gait",
   "license": "MITNC-1.1",
   "robot": "unitree_as2",
-  "release_tag": "v0.4.0",
+  "release_tag": "v0.5.0",
   "created_utc": "2026-12-31T07:41:15Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "2a29d61df43d9109f5bb13223c980507e8c9e914e233cbe5919ca789fc7a8465",

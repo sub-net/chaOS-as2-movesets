@@ -1,5 +1,5 @@
 ---
-title: "Unitree AS2 Movesets (v0.4.0)"
+title: "Unitree AS2 Movesets (v0.5.0)"
 summary: "Source-available MITNC-1.1 library of 18 verified Unitree AS2 RL movesets in FP32 ONNX and compact FP16 AS2M WASM formats."
 nav_group: "Movesets"
 nav_order: 10
@@ -7,7 +7,7 @@ tags: ["robotics", "unitree-as2", "movesets", "rl", "mujoco", "onnx", "wasm"]
 slug: "as2-movesets"
 ---
 
-# Unitree AS2 Movesets (`v0.4.0`)
+# Unitree AS2 Movesets (`v0.5.0`)
 
 **chaOS-as2-movesets** provides **18 clean-room MITNC-1.1** reinforcement-learning policies for the 12-DOF Unitree AS2 quadruped (`20.7 kg` real `as2.xml`, `[60, 60, 90] N·m` hip/thigh/calf effort limits, `50 Hz` control loop with `sim_dt = 0.005 s`, `decimation = 4`).
 
@@ -20,7 +20,7 @@ slug: "as2-movesets"
 | Policy ID | Category | Obs -> Act | `kp` (H/T/C) | Scale | Highlights |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | `as2-flat-v1` | locomotion | `47 -> 12` | `40/40/60` | `0.25` | `0` falls, `15.28 m` patrol, `5.78°` RMS tilt |
-| `as2-rough-v3` | locomotion | `234 -> 12` | `40/40/60` | `0.35` | `10/10` scenarios, `3.35 m/s` stop drift `0.043 m` |
+| `as2-rough-v4` | locomotion | `234 -> 12` | `40/40/60` | `0.35` | `12/12 PASS`, `0` falls, `3.38 m/s` sprint, `0.051 m` stop drift |
 | `as2-climb-v2` | locomotion | `234 -> 12` | `40/40/60` | `0.35` | `8/8` arenas, `0.214 m` stair hold drift |
 | `as2-beam-balance-v1` | locomotion | `234 -> 12` | `40/40/60` | `0.35` | `6/6 PASS`, `0` falls, `0.008 m` stop-hold drift |
 | `as2-recovery-v1` | recovery | `47 -> 12` | `40/40/60` | `0.50` | `12/12` poses (`0.62 s` mean recovery) |
@@ -38,7 +38,9 @@ slug: "as2-movesets"
 | `as2-trunk-exit-v1` | utility | `234 -> 12` | `40/50/75` | `0.50` | `0.74 m` trunk drop-out, `upright_cos = 0.999` |
 | `as2-trunk-reverse-v1` | utility | `234 -> 12` | `40/40/60` | `0.35` | `4/4` tail-first `0.74 m` reverse exits, `0` falls |
 
-`as2-gap-jump-v2` recorded `8/10 PASS`. The nine-swap gauntlet passed with `0` beam hits, `0` unplanned falls, and `peak_z = 0.483 m`. The router holds GapJump until the rear wheelbase clears the trench.
+`as2-rough-v4` recorded `12/12 PASS`, `0` falls, and `0` NaN/Inf. The 9-policy Auto Mode suite recorded `7/7 PASS`. Standalone stress recorded `161/208`. `--auto-swap` stress recorded `176/208`. The single-pose gauntlet hits the `as2-gap-jump-v2` trench launch phase at `x=14.50 m`. The `trench_70cm` case still passes with `0` falls in 9-policy Auto Mode.
+
+`as2-gap-jump-v2` recorded `8/10 PASS`. The nine-swap gauntlet passed with `0` beam hits, `0` unplanned falls, and `peak_z = 0.483 m`. The router holds GapJump until the rear wheelbase clears the trench. `as2-beam-balance-v1` stays at `6/6 PASS`.
 
 `as2-flat-v1` and `as2-biped-v1` use `[50, 50, 75] N·m` training limits and run safely inside the AS2 `[60, 60, 90] N·m` hardware caps.
 
@@ -53,13 +55,13 @@ slug: "as2-movesets"
   - `234D`: `47D` + `187D` yaw-aligned height scan (`1.6 m x 1.0 m`, `0.1 m` step, `17 x 11` grid).
 - **`AS2M` `.mlp.bin` binary format:** 4-byte ASCII magic `AS2M` + LE `uint32` JSON metadata length + UTF-8 JSON header + packed `f32` obs normalizer/biases and `f16` row-major layer weights (`<= 0.0036` max absolute error vs FP32 ONNX).
 
-## Download `v0.4.0` Weights
+## Download `v0.5.0` Weights
 
 ```bash
-BASE="https://git.exil.es/chaos/chaOS-as2-movesets/releases/download/v0.4.0"
+BASE="https://git.exil.es/chaos/chaOS-as2-movesets/releases/download/v0.5.0"
 curl -fLO "$BASE/SHA256SUMS.txt"
-curl -fLO "$BASE/chaOS-as2-movesets-v0.4.0-onnx.tar.zst"
-curl -fLO "$BASE/chaOS-as2-movesets-v0.4.0-wasm-mlp.tar.zst"
+curl -fLO "$BASE/chaOS-as2-movesets-v0.5.0-onnx.tar.zst"
+curl -fLO "$BASE/chaOS-as2-movesets-v0.5.0-wasm-mlp.tar.zst"
 sha256sum -c SHA256SUMS.txt
 ```
 

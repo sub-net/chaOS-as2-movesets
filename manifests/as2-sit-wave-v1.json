@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Sit-Wave",
   "license": "MITNC-1.1",
   "robot": "unitree_as2",
-  "release_tag": "v0.4.0",
+  "release_tag": "v0.5.0",
   "created_utc": "2026-12-30T08:31:34Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "52e18cf5ae1c227fa2e63199d4cca6ed08769d6d19599d0ec9053b4b2ede5caa",

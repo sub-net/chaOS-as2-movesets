@@ -8,26 +8,36 @@ Source-available **MITNC-1.1** Unitree AS2 reinforcement-learning moveset librar
 
 ---
 
-## Moveset Catalog (`v0.4.0` — 18 Verified Policies)
+## Moveset Catalog (`v0.5.0` — 18 Verified Policies)
 
-The `rough` slot still uses [as2-rough-v3](manifests/as2-rough-v3.json). The `climb` slot still uses [as2-climb-v2](manifests/as2-climb-v2.json). Sixteen unchanged slots keep the `v0.3.0` weights byte-for-byte.
+This release promotes the `rough` slot from [as2-rough-v3](manifests/as2-rough-v3.json) to [as2-rough-v4](manifests/as2-rough-v4.json) (`G9 iter799`). The other 17 ONNX and `.mlp.bin` files stay byte-identical to `v0.4.0`. The `climb` slot still uses [as2-climb-v2](manifests/as2-climb-v2.json).
 
-This release promotes two slots. [as2-beam-balance-v1](manifests/as2-beam-balance-v1.json) now passes all six beam scenarios (`6/6 PASS`) with zero falls. The `24 cm` stop-hold drifted `0.008 m`. Mean peak torque fraction was `0.648`.
+[as2-rough-v4](manifests/as2-rough-v4.json) recorded `12/12 PASS`, `0` falls, and `0` NaN/Inf.
 
-The `gap_jump` slot now uses [as2-gap-jump-v2](manifests/as2-gap-jump-v2.json). The ten-scenario gate recorded `8/10 PASS`. One fall occurred on `trench_70cm_phase_0`. The upright stop-after-land case had `0` falls. That stop drifted `2.593 m`.
+The `0.6_gait` case measured `0.537 m/s`, `5.9 mm` bounce, `0%` air, `1.69 deg` pitch, `1.07 deg` roll, `0.029 rad` hip, and `91.3%` trot.
 
-The nine-swap auto-swap gauntlet passed. It recorded `0` beam hits and `0` unplanned falls. Peak Z over the trench was `0.483 m`. This policy is not a `10/10` result.
+The `1.05_gait` case measured `1.016 m/s`, `17.6 mm` bounce, `0%` air, `1.96 deg` pitch, `1.48 deg` roll, `0.037 rad` hip, `87.3%` trot, and `5 mm` hold.
 
-The auto-swap router holds GapJump until the rear wheelbase clears the trench. The forward height scan can clear while the rear legs still see the pit.
+Sprint reached `3.38 m/s` with `0.051 m` stop drift. Reverse reached `-0.64 m/s`.
 
-[as2-gap-jump-v1](manifests/as2-gap-jump-v1.json) stays in the tree as a historical manifest.
+The 9-policy Auto Mode suite recorded `7/7 PASS` and `0` falls. Flat, bumps, and shoves recorded `128/128` with `0` falls.
+
+Standalone stress recorded `161/208`. `--auto-swap` stress recorded `176/208`.
+
+The single-pose gauntlet hits the `as2-gap-jump-v2` trench launch phase at `x=14.50 m`. The `trench_70cm` case still passes with `0` falls in 9-policy Auto Mode.
+
+[as2-gap-jump-v2](manifests/as2-gap-jump-v2.json) stays at honest `8/10 PASS`. One fall occurred on `trench_70cm_phase_0`. The upright stop-after-land case had `0` falls. That stop drifted `2.593 m`. The nine-swap auto-swap gauntlet passed with `0` beam hits, `0` unplanned falls, and peak Z `0.483 m`. This policy is not a `10/10` result.
+
+[as2-beam-balance-v1](manifests/as2-beam-balance-v1.json) stays at `6/6 PASS` with `0` falls. The `24 cm` stop-hold drifted `0.008 m`. Mean peak torque fraction was `0.648`.
+
+[as2-rough-v3](manifests/as2-rough-v3.json) and [as2-gap-jump-v1](manifests/as2-gap-jump-v1.json) stay in the tree as historical manifests.
 
 All 18 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 quadruped (`20.7 kg` real `as2.xml`, `[60, 60, 90] N·m` hip/thigh/calf hardware effort limits, `50 Hz` control loop at `sim_dt = 0.005 s`, `decimation = 4`). Machine-readable metadata lives in [catalog.json](catalog.json) and per-policy contracts in [manifests/](manifests/).
 
 | Policy ID | Category | Obs → Act | `kp` (H/T/C) | `kd` (H/T/C) | Scale | Effort Limit (N·m) | Real MuJoCo Verification |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `as2-flat-v1` | locomotion | `47 → 12` | `40/40/60` | `2/2/3` | `0.25` | `50/50/75`* | `0` falls, `15.28 m` patrol (`5.78°` RMS tilt), `-172°` 180° turn (`0 N` wall force) |
-| `as2-rough-v3` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `10/10` scenarios, `0` falls, `3.35 m/s` stop drift `0.043 m`, nine-swap gauntlet passed |
+| `as2-rough-v4` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `12/12 PASS`, `0` falls, `3.38 m/s` sprint, `0.051 m` stop drift, `-0.64 m/s` reverse |
 | `as2-climb-v2` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `8/8` arenas, `0.214 m` hold drift, five-stage gauntlet passed |
 | `as2-beam-balance-v1` | locomotion | `234 → 12` | `40/40/60` | `2/2/3` | `0.35` | `60/60/90` | `6/6 PASS`, `6/6` on-beam, `0` falls, `0.008 m` stop-hold drift, `mean_tau = 0.648` |
 | `as2-recovery-v1` | recovery | `47 → 12` | `40/40/60` | `2/2/3` | `0.50` | `60/60/90` | `12/12` poses (`100%`) flat & `12°` slope, `0.62 s` mean recovery, `gz = -0.993` |
@@ -55,9 +65,9 @@ All 18 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 
 | :---: | :---: |
 | ![All-Pose Recovery](previews/as2_recovery_v1_contact.png) | ![Stair and ramp ascents, descents and mid-stair hold](previews/as2_climb_v2_contact.png) |
 
-| Rough V3 (`10/10`, `0` falls) | Nine-swap auto-swap gauntlet |
+| Rough V4 (`12/12 PASS`, `0` falls) | Nine-policy Auto Mode (`7/7 PASS`) |
 | :---: | :---: |
-| ![Rough V3 sprint, brake, and recovery](previews/as2_rough_v3_contact.png) | ![Nine-swap auto-swap gauntlet](previews/autoswap_gauntlet_contact.png) |
+| ![Rough V4 stock-trot, sprint, and recovery](previews/as2_rough_v4_contact.png) | ![Nine-policy Auto Mode](previews/as2_rough_v4_auto9.png) |
 
 | Beam Balance (`6/6 PASS`) | Trunk Reverse (`4/4` core exits) |
 | :---: | :---: |
@@ -83,28 +93,28 @@ All 18 policies are self-trained clean-room policies for the 12-DOF Unitree AS2 
 
 ---
 
-## Download `v0.4.0` Weights
+## Download `v0.5.0` Weights
 
-Download the FP32 ONNX and FP16 WASM weights from the [Forgejo v0.4.0 release](https://git.exil.es/chaos/chaOS-as2-movesets/releases/tag/v0.4.0).
+Download the FP32 ONNX and FP16 WASM weights from the [Forgejo v0.5.0 release](https://git.exil.es/chaos/chaOS-as2-movesets/releases/tag/v0.5.0).
 
 ### Release Bundles
 
-1. **`chaOS-as2-movesets-v0.4.0-onnx.tar.zst`** — All 18 full-precision FP32 `policy.onnx` networks, scrubbed `manifest.json` files, and `SHA256SUMS.txt`.
-2. **`chaOS-as2-movesets-v0.4.0-wasm-mlp.tar.zst`** — All 18 compact `AS2M` FP16 `*.mlp.bin` networks for browser WASM inference. Max absolute error is `≤ 0.0036` vs FP32 ONNX. The archive also holds `catalog.json` and `SHA256SUMS.txt`.
+1. **`chaOS-as2-movesets-v0.5.0-onnx.tar.zst`** — All 18 full-precision FP32 `policy.onnx` networks, scrubbed `manifest.json` files, and `SHA256SUMS.txt`.
+2. **`chaOS-as2-movesets-v0.5.0-wasm-mlp.tar.zst`** — All 18 compact `AS2M` FP16 `*.mlp.bin` networks for browser WASM inference. Max absolute error is `≤ 0.0036` vs FP32 ONNX. The archive also holds `catalog.json` and `SHA256SUMS.txt`.
 
 ```bash
 # Download and verify both bundles
-BASE="https://git.exil.es/chaos/chaOS-as2-movesets/releases/download/v0.4.0"
+BASE="https://git.exil.es/chaos/chaOS-as2-movesets/releases/download/v0.5.0"
 curl -fLO "$BASE/SHA256SUMS.txt"
-curl -fLO "$BASE/chaOS-as2-movesets-v0.4.0-onnx.tar.zst"
-curl -fLO "$BASE/chaOS-as2-movesets-v0.4.0-wasm-mlp.tar.zst"
+curl -fLO "$BASE/chaOS-as2-movesets-v0.5.0-onnx.tar.zst"
+curl -fLO "$BASE/chaOS-as2-movesets-v0.5.0-wasm-mlp.tar.zst"
 sha256sum -c SHA256SUMS.txt
 
 # Extract
-tar --zstd -xf chaOS-as2-movesets-v0.4.0-onnx.tar.zst
-tar --zstd -xf chaOS-as2-movesets-v0.4.0-wasm-mlp.tar.zst
-(cd chaOS-as2-movesets-v0.4.0-onnx && sha256sum -c SHA256SUMS.txt)
-(cd chaOS-as2-movesets-v0.4.0-wasm-mlp && sha256sum -c SHA256SUMS.txt)
+tar --zstd -xf chaOS-as2-movesets-v0.5.0-onnx.tar.zst
+tar --zstd -xf chaOS-as2-movesets-v0.5.0-wasm-mlp.tar.zst
+(cd chaOS-as2-movesets-v0.5.0-onnx && sha256sum -c SHA256SUMS.txt)
+(cd chaOS-as2-movesets-v0.5.0-wasm-mlp && sha256sum -c SHA256SUMS.txt)
 ```
 
 ---

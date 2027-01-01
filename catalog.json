@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "chaOS-as2-movesets",
-  "release_tag": "v0.4.0",
+  "release_tag": "v0.5.0",
   "license": "MITNC-1.1",
   "robot": "unitree_as2",
   "robot_mass_kg": 20.7,
@@ -64,14 +64,14 @@
         "yard_patrol_rms_tilt_deg": 5.78,
         "trunk_turn_180_yaw_deg": -172.0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
-      "id": "as2-rough-v3",
+      "id": "as2-rough-v4",
       "slot": "rough",
-      "name": "Rough Terrain High-Speed Locomotion",
+      "name": "Rough Terrain Stock-Trot Locomotion",
       "category": "locomotion",
-      "task_id": "Unitree-AS2-Rough-V3",
+      "task_id": "Unitree-AS2-Rough-V4-G9",
       "policy_mode": "rough-234d",
       "obs_dim": 234,
       "act_dim": 12,
@@ -99,24 +99,49 @@
       ],
       "phase_mode": "command_gated",
       "phase_period": 0.6,
-      "manifest": "manifests/as2-rough-v3.json",
-      "onnx_sha256": "63c193bb0af554a3663619b7033f300b3f3a6cb9983e782634b2c453337971c4",
+      "manifest": "manifests/as2-rough-v4.json",
+      "onnx_sha256": "917d40b943f1c52a34584a53177a0c2eeeba0855c72cb6b066e93fe46e7abe97",
       "onnx_bytes": 1148820,
       "mlp_bin_file": "rough.mlp.bin",
-      "mlp_bin_sha256": "29be4594e2dfe679fdd4a5e0bf4064030886dffa35564e1b856ea31b5725c71c",
+      "mlp_bin_sha256": "b0dab50c7a20cd3a4fececc6e774edead321110cabb66c601145ec0175b93061",
       "mlp_bin_bytes": 576980,
-      "fp16_max_abs_err": 0.002458,
-      "preview_image": "previews/as2_rough_v3_contact.png",
+      "fp16_max_abs_err": 0.000838,
+      "preview_image": "previews/as2_rough_v4_contact.png",
       "metrics": {
         "passed": true,
         "success_rate": 1.0,
-        "scenarios_passed": "10/10",
+        "scenarios_passed": "12/12",
         "falls": 0,
-        "sprint_3_35_stop_drift_m": 0.043,
-        "gauntlet_passed": true,
-        "gauntlet_swaps": 9
+        "nan_inf": 0,
+        "gait_0_6_vx_m_s": 0.537,
+        "gait_0_6_bounce_mm": 5.9,
+        "gait_0_6_air_pct": 0.0,
+        "gait_0_6_pitch_deg": 1.69,
+        "gait_0_6_roll_deg": 1.07,
+        "gait_0_6_hip_rad": 0.029,
+        "gait_0_6_trot_pct": 91.3,
+        "gait_1_05_vx_m_s": 1.016,
+        "gait_1_05_bounce_mm": 17.6,
+        "gait_1_05_air_pct": 0.0,
+        "gait_1_05_pitch_deg": 1.96,
+        "gait_1_05_roll_deg": 1.48,
+        "gait_1_05_hip_rad": 0.037,
+        "gait_1_05_trot_pct": 87.3,
+        "gait_1_05_hold_mm": 5.0,
+        "sprint_m_s": 3.38,
+        "sprint_stop_drift_m": 0.051,
+        "reverse_vx_m_s": -0.64,
+        "auto_mode_9policy": "7/7",
+        "auto_mode_falls": 0,
+        "flat_bumps_shoves": "128/128",
+        "flat_bumps_shoves_falls": 0,
+        "stress_standalone": "161/208",
+        "stress_auto_swap": "176/208",
+        "single_pose_gauntlet_passed": false,
+        "single_pose_gauntlet_note": "hits as2-gap-jump-v2 trench launch phase at x=14.50 m",
+        "trench_70cm_auto_mode_falls": 0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-climb-v2",
@@ -175,7 +200,7 @@
         "gauntlet_stages": 5,
         "gauntlet_recovery_settled_s": 23.88
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-recovery-v1",
@@ -226,7 +251,7 @@
         "mean_settle_gz": -0.9927,
         "max_slope_deg": 12.0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-base-height-v1",
@@ -279,7 +304,7 @@
         ],
         "beam_hits": 0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-euler-pose-v1",
@@ -340,7 +365,7 @@
           0.3
         ]
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-side-gait-v1",
@@ -392,7 +417,7 @@
           0.4
         ]
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-lie-down-v1",
@@ -442,7 +467,7 @@
         "upright_cos": 1.0,
         "overhead_hits": 0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-biped-v1",
@@ -492,7 +517,7 @@
         "front_foot_z_m": 0.741,
         "front_feet_contact": 0.0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-handstand-v1",
@@ -544,7 +569,7 @@
         "walk_displacement_m": 0.571,
         "turn_yaw_deg": 64.7
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-sit-wave-v1",
@@ -595,7 +620,7 @@
         "fr_wave_y_p2p_m": 0.152,
         "rear_planted_frac": 1.0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-backflip-v1",
@@ -647,7 +672,7 @@
         "mean_settle_upright_cos": 0.959,
         "crashes": 0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-front-flip-v1",
@@ -699,7 +724,7 @@
         "mean_settle_gz": -1.0,
         "crashes": 0
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-gap-jump-v2",
@@ -756,7 +781,7 @@
         "unplanned_falls": 0,
         "peak_z_m": 0.483
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-trunk-jump-v3",
@@ -807,7 +832,7 @@
         "overhead_hits": 0,
         "t_done_s": 2.34
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-trunk-exit-v1",
@@ -858,7 +883,7 @@
         "overhead_hits": 0,
         "t_done_s": 11.32
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-beam-balance-v1",
@@ -910,7 +935,7 @@
         "stop_hold_drift_m": 0.008,
         "mean_tau": 0.648
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     },
     {
       "id": "as2-trunk-reverse-v1",
@@ -960,7 +985,7 @@
         "roof_hits": 0,
         "sill_height_m": 0.74
       },
-      "release_tag": "v0.4.0"
+      "release_tag": "v0.5.0"
     }
   ]
 }

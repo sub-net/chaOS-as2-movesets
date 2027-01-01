@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Gap-Jump-V2",
   "license": "MITNC-1.1",
   "robot": "unitree_as2",
-  "release_tag": "v0.4.0",
+  "release_tag": "v0.5.0",
   "created_utc": "2027-01-01T09:46:47Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "41eac87fb98c72ecbbdce23c55e1501bc027ec6dfc9170b4a349e8085ac4cd08",
