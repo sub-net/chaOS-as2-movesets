@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Rough-V3",
   "license": "MITNC-1.1",
   "robot": "unitree_as2",
-  "release_tag": "v0.3.0",
+  "release_tag": "v0.4.0",
   "created_utc": "2026-12-31T23:18:52Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "63c193bb0af554a3663619b7033f300b3f3a6cb9983e782634b2c453337971c4",

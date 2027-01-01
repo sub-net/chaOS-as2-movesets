@@ -7,7 +7,7 @@
   "task_id": "Unitree-AS2-Euler-Pose",
   "license": "MITNC-1.1",
   "robot": "unitree_as2",
-  "release_tag": "v0.3.0",
+  "release_tag": "v0.4.0",
   "created_utc": "2026-12-31T07:19:34Z",
   "onnx_file": "policy.onnx",
   "onnx_sha256": "762c7fd5333e4d50a37e48007197d02dcd522bb706fb9df931884b023458646e",
