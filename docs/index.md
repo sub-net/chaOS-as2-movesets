@@ -66,3 +66,8 @@ sha256sum -c SHA256SUMS.txt
 ## Hardware Safety
 
 The Unitree AS2 actuators deliver up to `90 N·m` peak torque on calf joints. Keep hands, clothing, and tools clear whenever power is connected, test in simulation first, and use a safety gantry plus hardware e-stop on physical hardware.
+
+## Related Pages
+
+- [AS2M Binary Format and Contributing](/robotics/as2-format-and-contributing)
+- [Sector 06 Proving Ground & Racing](/robotics/sector06)
